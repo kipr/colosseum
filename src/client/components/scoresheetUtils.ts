@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { scoreBotballCubeStacks } from '../scoring/botballCubeStacks';
+import { scoreBotballCupStacks } from '../scoring/botballCupStacks';
 import { scoreBotballStartBoxCubes } from '../scoring/botballStartBoxCubes';
 import {
   getBlankFieldValue,
@@ -192,6 +193,9 @@ export function shouldAutoAppendRepeatableGroupRow(
   if (!Array.isArray(rows) || rows.length === 0) {
     return false;
   }
+  if (Number.isInteger(field?.maxRows) && rows.length >= field.maxRows) {
+    return false;
+  }
 
   return !isRepeatableGroupRowBlank(rows[rows.length - 1], field);
 }
@@ -221,6 +225,10 @@ export function calculateRepeatableGroupDerived(field: any, rows: any[]): any {
 
   if (field?.derived?.type === 'botballStartBoxCubes') {
     return scoreBotballStartBoxCubes(rows);
+  }
+
+  if (field?.derived?.type === 'botballCupStacks') {
+    return scoreBotballCupStacks(rows);
   }
 
   return undefined;

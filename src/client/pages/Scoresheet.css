@@ -240,10 +240,20 @@ select.score-input {
 }
 
 .repeatable-group-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
   color: var(--text-color);
   font-size: 0.9rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
+}
+
+.repeatable-group-title .multiplier {
+  color: var(--secondary-color);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .repeatable-group-table {
@@ -294,6 +304,16 @@ select.score-input {
 
 .repeatable-group-input {
   width: 100%;
+}
+
+select.repeatable-group-input {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+.repeatable-group-control .calculated-value {
+  min-width: 0;
+  width: auto;
 }
 
 .repeatable-group-number-stepper {
