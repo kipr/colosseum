@@ -54,6 +54,7 @@ describe('2027 Botball draft seeding template', () => {
   it('has valid fields, ordered formula dependencies, and one grand total', () => {
     expect(validateScoresheetFields(fields)).toEqual({ ok: true, errors: [] });
     expect(fieldById.size).toBe(fields.length);
+    expect(fields.filter((field) => field.id.endsWith('_points'))).toEqual([]);
     expect(fields.filter((field) => field.isGrandTotal)).toMatchObject([
       { id: 'grand_total', type: 'calculated' },
     ]);
@@ -90,7 +91,6 @@ describe('2027 Botball draft seeding template', () => {
           suffix: `× ${rate}`,
         });
         const score = calculate({ [id]: String(max) });
-        expect(score[`${id}_points`], id).toBe(max * rate);
         expect(score.grand_total, id).toBe(max * rate);
       }
     }

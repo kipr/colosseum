@@ -23,13 +23,6 @@
     "column": "left"
   },
   {
-    "id": "side_a_midway_poms_points",
-    "label": "Poms — points",
-    "type": "calculated",
-    "formula": "side_a_midway_poms * 1",
-    "column": "left"
-  },
-  {
     "id": "side_a_midway_small_ducks",
     "label": "Small Ducks",
     "type": "number",
@@ -38,13 +31,6 @@
     "step": 1,
     "defaultValue": 0,
     "suffix": "× 10",
-    "column": "left"
-  },
-  {
-    "id": "side_a_midway_small_ducks_points",
-    "label": "Small Ducks — points",
-    "type": "calculated",
-    "formula": "side_a_midway_small_ducks * 10",
     "column": "left"
   },
   {
@@ -59,13 +45,6 @@
     "column": "left"
   },
   {
-    "id": "side_a_midway_pickleballs_points",
-    "label": "Pickleballs — points",
-    "type": "calculated",
-    "formula": "side_a_midway_pickleballs * 10",
-    "column": "left"
-  },
-  {
     "id": "side_a_midway_darts",
     "label": "Darts",
     "type": "number",
@@ -74,13 +53,6 @@
     "step": 1,
     "defaultValue": 0,
     "suffix": "× 10",
-    "column": "left"
-  },
-  {
-    "id": "side_a_midway_darts_points",
-    "label": "Darts — points",
-    "type": "calculated",
-    "formula": "side_a_midway_darts * 10",
     "column": "left"
   },
   {
@@ -95,13 +67,6 @@
     "column": "left"
   },
   {
-    "id": "side_a_midway_rings_points",
-    "label": "Rings — points",
-    "type": "calculated",
-    "formula": "side_a_midway_rings * 10",
-    "column": "left"
-  },
-  {
     "id": "side_a_midway_botguy",
     "label": "Botguy",
     "type": "number",
@@ -110,13 +75,6 @@
     "step": 1,
     "defaultValue": 0,
     "suffix": "× 100",
-    "column": "left"
-  },
-  {
-    "id": "side_a_midway_botguy_points",
-    "label": "Botguy — points",
-    "type": "calculated",
-    "formula": "side_a_midway_botguy * 100",
     "column": "left"
   },
   {
@@ -131,17 +89,10 @@
     "column": "left"
   },
   {
-    "id": "side_a_midway_lucky_ducks_points",
-    "label": "Lucky Ducks — points",
-    "type": "calculated",
-    "formula": "side_a_midway_lucky_ducks * 50",
-    "column": "left"
-  },
-  {
     "id": "side_a_midway_subtotal",
     "label": "Midway Subtotal",
     "type": "calculated",
-    "formula": "side_a_midway_poms_points + side_a_midway_small_ducks_points + side_a_midway_pickleballs_points + side_a_midway_darts_points + side_a_midway_rings_points + side_a_midway_botguy_points + side_a_midway_lucky_ducks_points",
+    "formula": "side_a_midway_poms * 1 + side_a_midway_small_ducks * 10 + side_a_midway_pickleballs * 10 + side_a_midway_darts * 10 + side_a_midway_rings * 10 + side_a_midway_botguy * 100 + side_a_midway_lucky_ducks * 50",
     "column": "left"
   },
   {
@@ -162,17 +113,10 @@
     "column": "left"
   },
   {
-    "id": "side_a_ring_pull_pulled_past_mark_points",
-    "label": "Pulled Past Mark — points",
-    "type": "calculated",
-    "formula": "side_a_ring_pull_pulled_past_mark * 50",
-    "column": "left"
-  },
-  {
     "id": "side_a_ring_pull_subtotal",
     "label": "Ring Pull Subtotal",
     "type": "calculated",
-    "formula": "side_a_ring_pull_pulled_past_mark_points",
+    "formula": "side_a_ring_pull_pulled_past_mark * 50",
     "column": "left"
   },
   {
@@ -193,17 +137,10 @@
     "column": "left"
   },
   {
-    "id": "side_a_skeeball_pickleballs_in_hole_points",
-    "label": "Pickleballs in Hole — points",
-    "type": "calculated",
-    "formula": "side_a_skeeball_pickleballs_in_hole * 150",
-    "column": "left"
-  },
-  {
     "id": "side_a_skeeball_subtotal",
     "label": "Skeeball Subtotal",
     "type": "calculated",
-    "formula": "side_a_skeeball_pickleballs_in_hole_points",
+    "formula": "side_a_skeeball_pickleballs_in_hole * 150",
     "column": "left"
   },
   {
@@ -224,17 +161,10 @@
     "column": "left"
   },
   {
-    "id": "side_a_dart_throw_darts_on_board_points",
-    "label": "Darts on Board — points",
-    "type": "calculated",
-    "formula": "side_a_dart_throw_darts_on_board * 200",
-    "column": "left"
-  },
-  {
     "id": "side_a_dart_throw_subtotal",
     "label": "Dart Throw Subtotal",
     "type": "calculated",
-    "formula": "side_a_dart_throw_darts_on_board_points",
+    "formula": "side_a_dart_throw_darts_on_board * 200",
     "column": "left"
   },
   {
@@ -255,13 +185,6 @@
     "column": "left"
   },
   {
-    "id": "side_a_ring_a_bottle_rings_on_necks_points",
-    "label": "Rings on Bottle Necks — points",
-    "type": "calculated",
-    "formula": "side_a_ring_a_bottle_rings_on_necks * 200",
-    "column": "left"
-  },
-  {
     "id": "side_a_ring_a_bottle_rings_next_to_bottle",
     "label": "Rings Next to a Bottle",
     "type": "number",
@@ -273,17 +196,10 @@
     "column": "left"
   },
   {
-    "id": "side_a_ring_a_bottle_rings_next_to_bottle_points",
-    "label": "Rings Next to a Bottle — points",
-    "type": "calculated",
-    "formula": "side_a_ring_a_bottle_rings_next_to_bottle * 50",
-    "column": "left"
-  },
-  {
     "id": "side_a_ring_a_bottle_subtotal",
     "label": "Ring-a-Bottle Subtotal",
     "type": "calculated",
-    "formula": "side_a_ring_a_bottle_rings_on_necks_points + side_a_ring_a_bottle_rings_next_to_bottle_points",
+    "formula": "side_a_ring_a_bottle_rings_on_necks * 200 + side_a_ring_a_bottle_rings_next_to_bottle * 50",
     "column": "left"
   },
   {
@@ -304,13 +220,6 @@
     "column": "left"
   },
   {
-    "id": "side_a_prize_pond_unsorted_poms_points",
-    "label": "Unsorted Poms — points",
-    "type": "calculated",
-    "formula": "side_a_prize_pond_unsorted_poms * 2",
-    "column": "left"
-  },
-  {
     "id": "side_a_prize_pond_sorted_poms_no_duck",
     "label": "Sorted Poms, No Duck",
     "type": "number",
@@ -319,13 +228,6 @@
     "step": 1,
     "defaultValue": 0,
     "suffix": "× 10",
-    "column": "left"
-  },
-  {
-    "id": "side_a_prize_pond_sorted_poms_no_duck_points",
-    "label": "Sorted Poms, No Duck — points",
-    "type": "calculated",
-    "formula": "side_a_prize_pond_sorted_poms_no_duck * 10",
     "column": "left"
   },
   {
@@ -340,13 +242,6 @@
     "column": "left"
   },
   {
-    "id": "side_a_prize_pond_sorted_poms_matching_duck_points",
-    "label": "Sorted Poms, Matching Duck — points",
-    "type": "calculated",
-    "formula": "side_a_prize_pond_sorted_poms_matching_duck * 20",
-    "column": "left"
-  },
-  {
     "id": "side_a_prize_pond_matching_small_ducks",
     "label": "Matching Small Ducks",
     "type": "number",
@@ -358,17 +253,10 @@
     "column": "left"
   },
   {
-    "id": "side_a_prize_pond_matching_small_ducks_points",
-    "label": "Matching Small Ducks — points",
-    "type": "calculated",
-    "formula": "side_a_prize_pond_matching_small_ducks * 50",
-    "column": "left"
-  },
-  {
     "id": "side_a_prize_pond_subtotal",
     "label": "Prize Pond Subtotal",
     "type": "calculated",
-    "formula": "side_a_prize_pond_unsorted_poms_points + side_a_prize_pond_sorted_poms_no_duck_points + side_a_prize_pond_sorted_poms_matching_duck_points + side_a_prize_pond_matching_small_ducks_points",
+    "formula": "side_a_prize_pond_unsorted_poms * 2 + side_a_prize_pond_sorted_poms_no_duck * 10 + side_a_prize_pond_sorted_poms_matching_duck * 20 + side_a_prize_pond_matching_small_ducks * 50",
     "column": "left"
   },
   {
@@ -509,13 +397,6 @@
     "column": "right"
   },
   {
-    "id": "side_b_midway_poms_points",
-    "label": "Poms — points",
-    "type": "calculated",
-    "formula": "side_b_midway_poms * 1",
-    "column": "right"
-  },
-  {
     "id": "side_b_midway_small_ducks",
     "label": "Small Ducks",
     "type": "number",
@@ -524,13 +405,6 @@
     "step": 1,
     "defaultValue": 0,
     "suffix": "× 10",
-    "column": "right"
-  },
-  {
-    "id": "side_b_midway_small_ducks_points",
-    "label": "Small Ducks — points",
-    "type": "calculated",
-    "formula": "side_b_midway_small_ducks * 10",
     "column": "right"
   },
   {
@@ -545,13 +419,6 @@
     "column": "right"
   },
   {
-    "id": "side_b_midway_pickleballs_points",
-    "label": "Pickleballs — points",
-    "type": "calculated",
-    "formula": "side_b_midway_pickleballs * 10",
-    "column": "right"
-  },
-  {
     "id": "side_b_midway_darts",
     "label": "Darts",
     "type": "number",
@@ -560,13 +427,6 @@
     "step": 1,
     "defaultValue": 0,
     "suffix": "× 10",
-    "column": "right"
-  },
-  {
-    "id": "side_b_midway_darts_points",
-    "label": "Darts — points",
-    "type": "calculated",
-    "formula": "side_b_midway_darts * 10",
     "column": "right"
   },
   {
@@ -581,13 +441,6 @@
     "column": "right"
   },
   {
-    "id": "side_b_midway_rings_points",
-    "label": "Rings — points",
-    "type": "calculated",
-    "formula": "side_b_midway_rings * 10",
-    "column": "right"
-  },
-  {
     "id": "side_b_midway_botguy",
     "label": "Botguy",
     "type": "number",
@@ -596,13 +449,6 @@
     "step": 1,
     "defaultValue": 0,
     "suffix": "× 100",
-    "column": "right"
-  },
-  {
-    "id": "side_b_midway_botguy_points",
-    "label": "Botguy — points",
-    "type": "calculated",
-    "formula": "side_b_midway_botguy * 100",
     "column": "right"
   },
   {
@@ -617,17 +463,10 @@
     "column": "right"
   },
   {
-    "id": "side_b_midway_lucky_ducks_points",
-    "label": "Lucky Ducks — points",
-    "type": "calculated",
-    "formula": "side_b_midway_lucky_ducks * 50",
-    "column": "right"
-  },
-  {
     "id": "side_b_midway_subtotal",
     "label": "Midway Subtotal",
     "type": "calculated",
-    "formula": "side_b_midway_poms_points + side_b_midway_small_ducks_points + side_b_midway_pickleballs_points + side_b_midway_darts_points + side_b_midway_rings_points + side_b_midway_botguy_points + side_b_midway_lucky_ducks_points",
+    "formula": "side_b_midway_poms * 1 + side_b_midway_small_ducks * 10 + side_b_midway_pickleballs * 10 + side_b_midway_darts * 10 + side_b_midway_rings * 10 + side_b_midway_botguy * 100 + side_b_midway_lucky_ducks * 50",
     "column": "right"
   },
   {
@@ -648,17 +487,10 @@
     "column": "right"
   },
   {
-    "id": "side_b_ring_pull_pulled_past_mark_points",
-    "label": "Pulled Past Mark — points",
-    "type": "calculated",
-    "formula": "side_b_ring_pull_pulled_past_mark * 50",
-    "column": "right"
-  },
-  {
     "id": "side_b_ring_pull_subtotal",
     "label": "Ring Pull Subtotal",
     "type": "calculated",
-    "formula": "side_b_ring_pull_pulled_past_mark_points",
+    "formula": "side_b_ring_pull_pulled_past_mark * 50",
     "column": "right"
   },
   {
@@ -679,17 +511,10 @@
     "column": "right"
   },
   {
-    "id": "side_b_skeeball_pickleballs_in_hole_points",
-    "label": "Pickleballs in Hole — points",
-    "type": "calculated",
-    "formula": "side_b_skeeball_pickleballs_in_hole * 150",
-    "column": "right"
-  },
-  {
     "id": "side_b_skeeball_subtotal",
     "label": "Skeeball Subtotal",
     "type": "calculated",
-    "formula": "side_b_skeeball_pickleballs_in_hole_points",
+    "formula": "side_b_skeeball_pickleballs_in_hole * 150",
     "column": "right"
   },
   {
@@ -710,17 +535,10 @@
     "column": "right"
   },
   {
-    "id": "side_b_dart_throw_darts_on_board_points",
-    "label": "Darts on Board — points",
-    "type": "calculated",
-    "formula": "side_b_dart_throw_darts_on_board * 200",
-    "column": "right"
-  },
-  {
     "id": "side_b_dart_throw_subtotal",
     "label": "Dart Throw Subtotal",
     "type": "calculated",
-    "formula": "side_b_dart_throw_darts_on_board_points",
+    "formula": "side_b_dart_throw_darts_on_board * 200",
     "column": "right"
   },
   {
@@ -741,13 +559,6 @@
     "column": "right"
   },
   {
-    "id": "side_b_ring_a_bottle_rings_on_necks_points",
-    "label": "Rings on Bottle Necks — points",
-    "type": "calculated",
-    "formula": "side_b_ring_a_bottle_rings_on_necks * 200",
-    "column": "right"
-  },
-  {
     "id": "side_b_ring_a_bottle_rings_next_to_bottle",
     "label": "Rings Next to a Bottle",
     "type": "number",
@@ -759,17 +570,10 @@
     "column": "right"
   },
   {
-    "id": "side_b_ring_a_bottle_rings_next_to_bottle_points",
-    "label": "Rings Next to a Bottle — points",
-    "type": "calculated",
-    "formula": "side_b_ring_a_bottle_rings_next_to_bottle * 50",
-    "column": "right"
-  },
-  {
     "id": "side_b_ring_a_bottle_subtotal",
     "label": "Ring-a-Bottle Subtotal",
     "type": "calculated",
-    "formula": "side_b_ring_a_bottle_rings_on_necks_points + side_b_ring_a_bottle_rings_next_to_bottle_points",
+    "formula": "side_b_ring_a_bottle_rings_on_necks * 200 + side_b_ring_a_bottle_rings_next_to_bottle * 50",
     "column": "right"
   },
   {
@@ -790,13 +594,6 @@
     "column": "right"
   },
   {
-    "id": "side_b_prize_pond_unsorted_poms_points",
-    "label": "Unsorted Poms — points",
-    "type": "calculated",
-    "formula": "side_b_prize_pond_unsorted_poms * 2",
-    "column": "right"
-  },
-  {
     "id": "side_b_prize_pond_sorted_poms_no_duck",
     "label": "Sorted Poms, No Duck",
     "type": "number",
@@ -805,13 +602,6 @@
     "step": 1,
     "defaultValue": 0,
     "suffix": "× 10",
-    "column": "right"
-  },
-  {
-    "id": "side_b_prize_pond_sorted_poms_no_duck_points",
-    "label": "Sorted Poms, No Duck — points",
-    "type": "calculated",
-    "formula": "side_b_prize_pond_sorted_poms_no_duck * 10",
     "column": "right"
   },
   {
@@ -826,13 +616,6 @@
     "column": "right"
   },
   {
-    "id": "side_b_prize_pond_sorted_poms_matching_duck_points",
-    "label": "Sorted Poms, Matching Duck — points",
-    "type": "calculated",
-    "formula": "side_b_prize_pond_sorted_poms_matching_duck * 20",
-    "column": "right"
-  },
-  {
     "id": "side_b_prize_pond_matching_small_ducks",
     "label": "Matching Small Ducks",
     "type": "number",
@@ -844,17 +627,10 @@
     "column": "right"
   },
   {
-    "id": "side_b_prize_pond_matching_small_ducks_points",
-    "label": "Matching Small Ducks — points",
-    "type": "calculated",
-    "formula": "side_b_prize_pond_matching_small_ducks * 50",
-    "column": "right"
-  },
-  {
     "id": "side_b_prize_pond_subtotal",
     "label": "Prize Pond Subtotal",
     "type": "calculated",
-    "formula": "side_b_prize_pond_unsorted_poms_points + side_b_prize_pond_sorted_poms_no_duck_points + side_b_prize_pond_sorted_poms_matching_duck_points + side_b_prize_pond_matching_small_ducks_points",
+    "formula": "side_b_prize_pond_unsorted_poms * 2 + side_b_prize_pond_sorted_poms_no_duck * 10 + side_b_prize_pond_sorted_poms_matching_duck * 20 + side_b_prize_pond_matching_small_ducks * 50",
     "column": "right"
   },
   {

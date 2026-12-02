@@ -8,10 +8,11 @@ Add the JSON array in `templates/botball-2027-seeding-scoring-fields.json` as a
 scoresheet wizard with type **Seeding** (not **Double Seeding**). The wizard adds
 the team and round fields; Side A and Side B are two parts of one team's score.
 
-Each side has count inputs, itemized points, and area subtotals. Each object
-should be counted once, in its highest scoring position at rest. For Midway,
-count objects touching that side's surface and not touching black tape. The
-form records counts, not individual objects, so judges apply these rules.
+Each side has count inputs with point rates and an area subtotal for each
+section. Each object should be counted once, in its highest scoring position at
+rest. For Midway, count objects touching that side's surface and not touching
+black tape. The form records counts, not individual objects, so judges apply
+these rules.
 
 ## Inventory limits
 
