@@ -237,9 +237,7 @@ describe('RepeatableGroupTable', () => {
       '<div class="repeatable-group-row-label">Stack 2</div>',
     );
     expect(html).toContain('disabled="" value="second"');
-    expect(html).toContain(
-      '<div class="calculated-value" style="width:auto">5</div>',
-    );
+    expect(html).toContain('<div class="calculated-value">5</div>');
   });
 
   it('filters unsupported child field types', () => {

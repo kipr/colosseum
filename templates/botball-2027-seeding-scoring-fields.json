@@ -1,0 +1,757 @@
+[
+  {
+    "id": "side_a_header",
+    "label": "SIDE A",
+    "type": "section_header",
+    "column": "left"
+  },
+  {
+    "id": "side_a_midway_header",
+    "label": "Midway",
+    "type": "group_header",
+    "column": "left"
+  },
+  {
+    "id": "side_a_midway_poms",
+    "label": "Poms",
+    "type": "number",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 1",
+    "column": "left"
+  },
+  {
+    "id": "side_a_midway_small_ducks",
+    "label": "Small Ducks",
+    "type": "number",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 10",
+    "column": "left"
+  },
+  {
+    "id": "side_a_midway_pickleballs",
+    "label": "Pickleballs",
+    "type": "number",
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 10",
+    "column": "left"
+  },
+  {
+    "id": "side_a_midway_darts",
+    "label": "Darts",
+    "type": "number",
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 10",
+    "column": "left"
+  },
+  {
+    "id": "side_a_midway_rings",
+    "label": "Rings",
+    "type": "number",
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 10",
+    "column": "left"
+  },
+  {
+    "id": "side_a_midway_botguy",
+    "label": "Botguy",
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 100",
+    "column": "left"
+  },
+  {
+    "id": "side_a_midway_lucky_ducks",
+    "label": "Lucky Ducks",
+    "type": "number",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 50",
+    "column": "left"
+  },
+  {
+    "id": "side_a_midway_subtotal",
+    "label": "Midway Subtotal",
+    "type": "calculated",
+    "formula": "side_a_midway_poms * 1 + side_a_midway_small_ducks * 10 + side_a_midway_pickleballs * 10 + side_a_midway_darts * 10 + side_a_midway_rings * 10 + side_a_midway_botguy * 100 + side_a_midway_lucky_ducks * 50",
+    "column": "left"
+  },
+  {
+    "id": "side_a_ring_pull_header",
+    "label": "Ring Pull",
+    "type": "group_header",
+    "column": "left"
+  },
+  {
+    "id": "side_a_ring_pull_pulled_past_mark",
+    "label": "Pulled Past Mark",
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 50",
+    "column": "left"
+  },
+  {
+    "id": "side_a_ring_pull_subtotal",
+    "label": "Ring Pull Subtotal",
+    "type": "calculated",
+    "formula": "side_a_ring_pull_pulled_past_mark * 50",
+    "column": "left"
+  },
+  {
+    "id": "side_a_skeeball_header",
+    "label": "Skeeball",
+    "type": "group_header",
+    "column": "left"
+  },
+  {
+    "id": "side_a_skeeball_pickleballs_in_hole",
+    "label": "Pickleballs in Hole",
+    "type": "number",
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 150",
+    "column": "left"
+  },
+  {
+    "id": "side_a_skeeball_subtotal",
+    "label": "Skeeball Subtotal",
+    "type": "calculated",
+    "formula": "side_a_skeeball_pickleballs_in_hole * 150",
+    "column": "left"
+  },
+  {
+    "id": "side_a_dart_throw_header",
+    "label": "Dart Throw",
+    "type": "group_header",
+    "column": "left"
+  },
+  {
+    "id": "side_a_dart_throw_darts_on_board",
+    "label": "Darts on Board",
+    "type": "number",
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 200",
+    "column": "left"
+  },
+  {
+    "id": "side_a_dart_throw_subtotal",
+    "label": "Dart Throw Subtotal",
+    "type": "calculated",
+    "formula": "side_a_dart_throw_darts_on_board * 200",
+    "column": "left"
+  },
+  {
+    "id": "side_a_ring_a_bottle_header",
+    "label": "Ring-a-Bottle",
+    "type": "group_header",
+    "column": "left"
+  },
+  {
+    "id": "side_a_ring_a_bottle_rings_on_necks",
+    "label": "Rings on Bottle Necks",
+    "type": "number",
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 200",
+    "column": "left"
+  },
+  {
+    "id": "side_a_ring_a_bottle_rings_next_to_bottle",
+    "label": "Rings Next to a Bottle",
+    "type": "number",
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 50",
+    "column": "left"
+  },
+  {
+    "id": "side_a_ring_a_bottle_subtotal",
+    "label": "Ring-a-Bottle Subtotal",
+    "type": "calculated",
+    "formula": "side_a_ring_a_bottle_rings_on_necks * 200 + side_a_ring_a_bottle_rings_next_to_bottle * 50",
+    "column": "left"
+  },
+  {
+    "id": "side_a_prize_pond_header",
+    "label": "Prize Pond",
+    "type": "group_header",
+    "column": "left"
+  },
+  {
+    "id": "side_a_prize_pond_unsorted_poms",
+    "label": "Unsorted Poms",
+    "type": "number",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 2",
+    "column": "left"
+  },
+  {
+    "id": "side_a_prize_pond_sorted_poms_no_duck",
+    "label": "Sorted Poms, No Duck",
+    "type": "number",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 10",
+    "column": "left"
+  },
+  {
+    "id": "side_a_prize_pond_sorted_poms_matching_duck",
+    "label": "Sorted Poms, Matching Duck",
+    "type": "number",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 20",
+    "column": "left"
+  },
+  {
+    "id": "side_a_prize_pond_matching_small_ducks",
+    "label": "Matching Small Ducks",
+    "type": "number",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 50",
+    "column": "left"
+  },
+  {
+    "id": "side_a_prize_pond_subtotal",
+    "label": "Prize Pond Subtotal",
+    "type": "calculated",
+    "formula": "side_a_prize_pond_unsorted_poms * 2 + side_a_prize_pond_sorted_poms_no_duck * 10 + side_a_prize_pond_sorted_poms_matching_duck * 20 + side_a_prize_pond_matching_small_ducks * 50",
+    "column": "left"
+  },
+  {
+    "id": "side_a_cup_stack_header",
+    "label": "Cup Stack",
+    "type": "group_header",
+    "column": "left"
+  },
+  {
+    "id": "side_a_cup_stack_rows",
+    "label": "Stacks",
+    "type": "repeatableGroup",
+    "column": "left",
+    "rowLabel": "Stack",
+    "suffix": "6 cups total across both sides",
+    "minRows": 1,
+    "maxRows": 3,
+    "autoAppendBlankRow": true,
+    "pruneBlankRows": true,
+    "fields": [
+      {
+        "id": "state",
+        "label": "Stack State",
+        "type": "dropdown",
+        "options": [
+          {
+            "label": "Nested (200 points)",
+            "value": 200
+          },
+          {
+            "label": "Nested, Open End Up (300 points)",
+            "value": 300
+          },
+          {
+            "label": "Free-Standing Stack (600 points)",
+            "value": 600
+          }
+        ]
+      },
+      {
+        "id": "cups",
+        "label": "Cups in Stack",
+        "type": "dropdown",
+        "options": [
+          {
+            "label": "2",
+            "value": 2
+          },
+          {
+            "label": "3",
+            "value": 3
+          },
+          {
+            "label": "4",
+            "value": 4
+          },
+          {
+            "label": "5",
+            "value": 5
+          },
+          {
+            "label": "6",
+            "value": 6
+          }
+        ]
+      }
+    ],
+    "derived": {
+      "type": "botballCupStacks",
+      "outputs": {
+        "subtotal": "side_a_cup_stack_points"
+      }
+    }
+  },
+  {
+    "id": "side_a_cup_stack_subtotal",
+    "label": "Cup Stack Subtotal",
+    "type": "calculated",
+    "formula": "side_a_cup_stack_points",
+    "column": "left"
+  },
+  {
+    "id": "side_a_all_areas_header",
+    "label": "All Areas",
+    "type": "group_header",
+    "column": "left"
+  },
+  {
+    "id": "side_a_subtotal",
+    "label": "Sum of Area Totals",
+    "type": "calculated",
+    "formula": "side_a_midway_subtotal + side_a_ring_pull_subtotal + side_a_skeeball_subtotal + side_a_dart_throw_subtotal + side_a_ring_a_bottle_subtotal + side_a_prize_pond_subtotal + side_a_cup_stack_subtotal",
+    "column": "left"
+  },
+  {
+    "id": "side_a_games_played",
+    "label": "Different Games Played",
+    "type": "calculated",
+    "formula": "(side_a_ring_pull_subtotal > 0 ? 1 : 0) + (side_a_skeeball_subtotal > 0 ? 1 : 0) + (side_a_dart_throw_subtotal > 0 ? 1 : 0) + (side_a_ring_a_bottle_subtotal > 0 ? 1 : 0) + (side_a_prize_pond_subtotal > 0 ? 1 : 0) + (side_a_cup_stack_subtotal > 0 ? 1 : 0)",
+    "column": "left"
+  },
+  {
+    "id": "side_a_multiplier",
+    "label": "Games Multiplier",
+    "type": "calculated",
+    "formula": "side_a_games_played > 0 ? side_a_games_played : 1",
+    "column": "left"
+  },
+  {
+    "id": "side_a_total",
+    "label": "Side A Total",
+    "type": "calculated",
+    "formula": "side_a_subtotal * side_a_multiplier",
+    "isTotal": true,
+    "column": "left"
+  },
+  {
+    "id": "side_b_header",
+    "label": "SIDE B",
+    "type": "section_header",
+    "column": "right"
+  },
+  {
+    "id": "side_b_midway_header",
+    "label": "Midway",
+    "type": "group_header",
+    "column": "right"
+  },
+  {
+    "id": "side_b_midway_poms",
+    "label": "Poms",
+    "type": "number",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 1",
+    "column": "right"
+  },
+  {
+    "id": "side_b_midway_small_ducks",
+    "label": "Small Ducks",
+    "type": "number",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 10",
+    "column": "right"
+  },
+  {
+    "id": "side_b_midway_pickleballs",
+    "label": "Pickleballs",
+    "type": "number",
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 10",
+    "column": "right"
+  },
+  {
+    "id": "side_b_midway_darts",
+    "label": "Darts",
+    "type": "number",
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 10",
+    "column": "right"
+  },
+  {
+    "id": "side_b_midway_rings",
+    "label": "Rings",
+    "type": "number",
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 10",
+    "column": "right"
+  },
+  {
+    "id": "side_b_midway_botguy",
+    "label": "Botguy",
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 100",
+    "column": "right"
+  },
+  {
+    "id": "side_b_midway_lucky_ducks",
+    "label": "Lucky Ducks",
+    "type": "number",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 50",
+    "column": "right"
+  },
+  {
+    "id": "side_b_midway_subtotal",
+    "label": "Midway Subtotal",
+    "type": "calculated",
+    "formula": "side_b_midway_poms * 1 + side_b_midway_small_ducks * 10 + side_b_midway_pickleballs * 10 + side_b_midway_darts * 10 + side_b_midway_rings * 10 + side_b_midway_botguy * 100 + side_b_midway_lucky_ducks * 50",
+    "column": "right"
+  },
+  {
+    "id": "side_b_ring_pull_header",
+    "label": "Ring Pull",
+    "type": "group_header",
+    "column": "right"
+  },
+  {
+    "id": "side_b_ring_pull_pulled_past_mark",
+    "label": "Pulled Past Mark",
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 50",
+    "column": "right"
+  },
+  {
+    "id": "side_b_ring_pull_subtotal",
+    "label": "Ring Pull Subtotal",
+    "type": "calculated",
+    "formula": "side_b_ring_pull_pulled_past_mark * 50",
+    "column": "right"
+  },
+  {
+    "id": "side_b_skeeball_header",
+    "label": "Skeeball",
+    "type": "group_header",
+    "column": "right"
+  },
+  {
+    "id": "side_b_skeeball_pickleballs_in_hole",
+    "label": "Pickleballs in Hole",
+    "type": "number",
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 150",
+    "column": "right"
+  },
+  {
+    "id": "side_b_skeeball_subtotal",
+    "label": "Skeeball Subtotal",
+    "type": "calculated",
+    "formula": "side_b_skeeball_pickleballs_in_hole * 150",
+    "column": "right"
+  },
+  {
+    "id": "side_b_dart_throw_header",
+    "label": "Dart Throw",
+    "type": "group_header",
+    "column": "right"
+  },
+  {
+    "id": "side_b_dart_throw_darts_on_board",
+    "label": "Darts on Board",
+    "type": "number",
+    "min": 0,
+    "max": 6,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 200",
+    "column": "right"
+  },
+  {
+    "id": "side_b_dart_throw_subtotal",
+    "label": "Dart Throw Subtotal",
+    "type": "calculated",
+    "formula": "side_b_dart_throw_darts_on_board * 200",
+    "column": "right"
+  },
+  {
+    "id": "side_b_ring_a_bottle_header",
+    "label": "Ring-a-Bottle",
+    "type": "group_header",
+    "column": "right"
+  },
+  {
+    "id": "side_b_ring_a_bottle_rings_on_necks",
+    "label": "Rings on Bottle Necks",
+    "type": "number",
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 200",
+    "column": "right"
+  },
+  {
+    "id": "side_b_ring_a_bottle_rings_next_to_bottle",
+    "label": "Rings Next to a Bottle",
+    "type": "number",
+    "min": 0,
+    "max": 8,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 50",
+    "column": "right"
+  },
+  {
+    "id": "side_b_ring_a_bottle_subtotal",
+    "label": "Ring-a-Bottle Subtotal",
+    "type": "calculated",
+    "formula": "side_b_ring_a_bottle_rings_on_necks * 200 + side_b_ring_a_bottle_rings_next_to_bottle * 50",
+    "column": "right"
+  },
+  {
+    "id": "side_b_prize_pond_header",
+    "label": "Prize Pond",
+    "type": "group_header",
+    "column": "right"
+  },
+  {
+    "id": "side_b_prize_pond_unsorted_poms",
+    "label": "Unsorted Poms",
+    "type": "number",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 2",
+    "column": "right"
+  },
+  {
+    "id": "side_b_prize_pond_sorted_poms_no_duck",
+    "label": "Sorted Poms, No Duck",
+    "type": "number",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 10",
+    "column": "right"
+  },
+  {
+    "id": "side_b_prize_pond_sorted_poms_matching_duck",
+    "label": "Sorted Poms, Matching Duck",
+    "type": "number",
+    "min": 0,
+    "max": 50,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 20",
+    "column": "right"
+  },
+  {
+    "id": "side_b_prize_pond_matching_small_ducks",
+    "label": "Matching Small Ducks",
+    "type": "number",
+    "min": 0,
+    "max": 10,
+    "step": 1,
+    "defaultValue": 0,
+    "suffix": "× 50",
+    "column": "right"
+  },
+  {
+    "id": "side_b_prize_pond_subtotal",
+    "label": "Prize Pond Subtotal",
+    "type": "calculated",
+    "formula": "side_b_prize_pond_unsorted_poms * 2 + side_b_prize_pond_sorted_poms_no_duck * 10 + side_b_prize_pond_sorted_poms_matching_duck * 20 + side_b_prize_pond_matching_small_ducks * 50",
+    "column": "right"
+  },
+  {
+    "id": "side_b_cup_stack_header",
+    "label": "Cup Stack",
+    "type": "group_header",
+    "column": "right"
+  },
+  {
+    "id": "side_b_cup_stack_rows",
+    "label": "Stacks",
+    "type": "repeatableGroup",
+    "column": "right",
+    "rowLabel": "Stack",
+    "suffix": "6 cups total across both sides",
+    "minRows": 1,
+    "maxRows": 3,
+    "autoAppendBlankRow": true,
+    "pruneBlankRows": true,
+    "fields": [
+      {
+        "id": "state",
+        "label": "Stack State",
+        "type": "dropdown",
+        "options": [
+          {
+            "label": "Nested (200 points)",
+            "value": 200
+          },
+          {
+            "label": "Nested, Open End Up (300 points)",
+            "value": 300
+          },
+          {
+            "label": "Free-Standing Stack (600 points)",
+            "value": 600
+          }
+        ]
+      },
+      {
+        "id": "cups",
+        "label": "Cups in Stack",
+        "type": "dropdown",
+        "options": [
+          {
+            "label": "2",
+            "value": 2
+          },
+          {
+            "label": "3",
+            "value": 3
+          },
+          {
+            "label": "4",
+            "value": 4
+          },
+          {
+            "label": "5",
+            "value": 5
+          },
+          {
+            "label": "6",
+            "value": 6
+          }
+        ]
+      }
+    ],
+    "derived": {
+      "type": "botballCupStacks",
+      "outputs": {
+        "subtotal": "side_b_cup_stack_points"
+      }
+    }
+  },
+  {
+    "id": "side_b_cup_stack_subtotal",
+    "label": "Cup Stack Subtotal",
+    "type": "calculated",
+    "formula": "side_b_cup_stack_points",
+    "column": "right"
+  },
+  {
+    "id": "side_b_all_areas_header",
+    "label": "All Areas",
+    "type": "group_header",
+    "column": "right"
+  },
+  {
+    "id": "side_b_subtotal",
+    "label": "Sum of Area Totals",
+    "type": "calculated",
+    "formula": "side_b_midway_subtotal + side_b_ring_pull_subtotal + side_b_skeeball_subtotal + side_b_dart_throw_subtotal + side_b_ring_a_bottle_subtotal + side_b_prize_pond_subtotal + side_b_cup_stack_subtotal",
+    "column": "right"
+  },
+  {
+    "id": "side_b_games_played",
+    "label": "Different Games Played",
+    "type": "calculated",
+    "formula": "(side_b_ring_pull_subtotal > 0 ? 1 : 0) + (side_b_skeeball_subtotal > 0 ? 1 : 0) + (side_b_dart_throw_subtotal > 0 ? 1 : 0) + (side_b_ring_a_bottle_subtotal > 0 ? 1 : 0) + (side_b_prize_pond_subtotal > 0 ? 1 : 0) + (side_b_cup_stack_subtotal > 0 ? 1 : 0)",
+    "column": "right"
+  },
+  {
+    "id": "side_b_multiplier",
+    "label": "Games Multiplier",
+    "type": "calculated",
+    "formula": "side_b_games_played > 0 ? side_b_games_played : 1",
+    "column": "right"
+  },
+  {
+    "id": "side_b_total",
+    "label": "Side B Total",
+    "type": "calculated",
+    "formula": "side_b_subtotal * side_b_multiplier",
+    "isTotal": true,
+    "column": "right"
+  },
+  {
+    "id": "grand_total",
+    "label": "Total Score (A + B)",
+    "type": "calculated",
+    "formula": "side_a_total + side_b_total",
+    "isGrandTotal": true
+  }
+]
