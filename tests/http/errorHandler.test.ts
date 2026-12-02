@@ -1,6 +1,7 @@
 /**
  * HTTP tests for the central Express error handler.
  */
+import { format } from 'node:util';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import {
   createTestApp,
@@ -31,10 +32,10 @@ describe('errorHandler', () => {
     expect(res.status).toBe(500);
     expect(JSON.parse(text)).toEqual({ error: 'Internal server error' });
     expect(text).not.toContain('secret_table');
-    expect(errorSpy).toHaveBeenCalledWith(
-      'Unhandled error on GET /boom:',
-      expect.any(Error),
-    );
+    expect(errorSpy).toHaveBeenCalledOnce();
+    const log = format(...errorSpy.mock.calls[0]);
+    expect(log).toContain('Unhandled error on GET /boom:');
+    expect(log).toContain('relation "secret_table" does not exist');
   });
 
   it('keeps exposed client errors such as malformed JSON as 400', async () => {

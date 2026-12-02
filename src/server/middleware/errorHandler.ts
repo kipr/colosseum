@@ -38,6 +38,11 @@ export function errorHandler(
     return;
   }
 
-  console.error(`Unhandled error on ${req.method} ${req.originalUrl}:`, err);
+  console.error(
+    'Unhandled error on %s %s: %s',
+    req.method,
+    req.originalUrl,
+    err,
+  );
   res.status(500).json({ error: 'Internal server error' });
 }
