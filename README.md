@@ -56,6 +56,8 @@ npm install
    - Authorized redirect URIs: `http://localhost:3000/auth/google/callback`
 4. Copy the Client ID and Client Secret
 
+Admin sign-in started from a LAN IP or deployment alias redirects to the configured callback host before sending the browser to Google. The callback URL comes from `GOOGLE_CALLBACK_URL`, or defaults to `/auth/google/callback` on `APP_URL` (`http://localhost:3000` in local development if unset). Use the same hostname for the callback and the signed-in frontend so the browser can send the session cookie to both.
+
 #### OAuth scopes and domain restriction
 
 Colosseum uses Google only to sign admins in. It requests the basic `profile` and `email` scopes and nothing else: no offline access (refresh tokens) and no Google API scopes such as Drive or Sheets. Google tokens are not stored after sign-in. The OAuth consent screen only needs those two scopes, so remove any others listed there. Scopes granted to earlier versions stay on each user's Google account until revoked, either by the user at <https://myaccount.google.com/connections> or by a Workspace admin under Security → API controls.

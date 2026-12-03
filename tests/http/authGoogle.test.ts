@@ -1,11 +1,10 @@
-/** HTTP tests for Google OAuth scopes and session-bound state. */
+/** HTTP tests for Google OAuth initiation, scopes, and session-bound state. */
 import {
   describe,
   it,
   expect,
   beforeAll,
   afterAll,
-  beforeEach,
   afterEach,
   vi,
 } from 'vitest';
@@ -20,23 +19,11 @@ import { resetAllRateLimiters } from '../../src/server/middleware/rateLimit';
 
 describe('Google sign-in', () => {
   let server: TestServerHandle;
-  const originalClientId = process.env.GOOGLE_CLIENT_ID;
+  let callbackUrl: string;
 
-  beforeAll(() => {
-    process.env.GOOGLE_CLIENT_ID = 'test-client-id';
-    setupPassport();
-  });
-
-  afterAll(() => {
-    if (originalClientId === undefined) {
-      delete process.env.GOOGLE_CLIENT_ID;
-    } else {
-      process.env.GOOGLE_CLIENT_ID = originalClientId;
-    }
-  });
-
-  beforeEach(async () => {
+  beforeAll(async () => {
     const app = express();
+    app.set('trust proxy', 'loopback');
     app.use(
       session({
         secret: 'oauth-test',
@@ -47,10 +34,19 @@ describe('Google sign-in', () => {
     app.use(passport.initialize());
     app.use('/auth', authRoutes);
     server = await startServer(app);
+    callbackUrl = `${server.baseUrl}/auth/google/callback`;
+    vi.stubEnv('GOOGLE_CLIENT_ID', 'test-client-id');
+    vi.stubEnv('APP_URL', 'https://app.example.test');
+    vi.stubEnv('GOOGLE_CALLBACK_URL', callbackUrl);
+    setupPassport();
   });
 
-  afterEach(async () => {
+  afterAll(async () => {
+    vi.unstubAllEnvs();
     if (server) await server.close();
+  });
+
+  afterEach(() => {
     vi.restoreAllMocks();
     resetAllRateLimiters();
   });
@@ -58,6 +54,37 @@ describe('Google sign-in', () => {
   function startSignIn() {
     return fetch(`${server.baseUrl}/auth/google`, { redirect: 'manual' });
   }
+
+  it('redirects a proxied alias to the callback host before creating OAuth state', async () => {
+    const alias = await fetch(`${server.baseUrl}/auth/google`, {
+      headers: { 'X-Forwarded-Host': 'alias.example.test:5173' },
+      redirect: 'manual',
+    });
+    expect(alias.status).toBe(302);
+    expect(alias.headers.get('location')).toBe(`${server.baseUrl}/auth/google`);
+    expect(alias.headers.get('set-cookie')).toBeNull();
+
+    const canonical = await fetch(alias.headers.get('location')!, {
+      redirect: 'manual',
+    });
+    expect(canonical.status).toBe(302);
+    expect(canonical.headers.get('set-cookie')).toContain('connect.sid=');
+    const google = new URL(canonical.headers.get('location') ?? '');
+    expect(google.hostname).toBe('accounts.google.com');
+    expect(google.searchParams.get('redirect_uri')).toBe(callbackUrl);
+    expect(google.searchParams.get('state')).toBeTruthy();
+  });
+
+  it('starts OAuth on the same hostname even when the browser uses a different port', async () => {
+    const res = await fetch(`${server.baseUrl}/auth/google`, {
+      headers: { 'X-Forwarded-Host': '127.0.0.1:5173' },
+      redirect: 'manual',
+    });
+    expect(res.status).toBe(302);
+    expect(new URL(res.headers.get('location') ?? '').hostname).toBe(
+      'accounts.google.com',
+    );
+  });
 
   it('requests only the profile and email scopes, without offline access', async () => {
     const res = await startSignIn();
