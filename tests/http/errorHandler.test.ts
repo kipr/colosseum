@@ -1,6 +1,7 @@
 /**
  * HTTP tests for the central Express error handler.
  */
+import { format } from 'node:util';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import {
   createTestApp,
@@ -37,6 +38,61 @@ describe('errorHandler', () => {
       '/boom',
       expect.any(Error),
     );
+    const log = format(...errorSpy.mock.calls[0]);
+    expect(log).toContain('relation "secret_table" does not exist');
+    expect(log).toMatch(/\n\s+at /);
+  });
+
+  it('does not treat format specifiers in the URL as format directives', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const app = createTestApp();
+    // A path-less middleware, so the router never percent-decodes the URL.
+    app.use(() => {
+      throw new Error('handler failed');
+    });
+    server = await startServer(app);
+
+    const res = await fetch(`${server.baseUrl}/boom%c%o`);
+
+    expect(res.status).toBe(500);
+    expect(errorSpy).toHaveBeenCalledOnce();
+    const log = format(...errorSpy.mock.calls[0]);
+    expect(log).toContain('Unhandled error on GET /boom%c%o:');
+    expect(log).toContain('handler failed');
+  });
+
+  it('keeps the query string out of the error log', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const app = createTestApp();
+    app.get('/auth/callback', async () => {
+      throw new Error('token exchange failed');
+    });
+    server = await startServer(app);
+
+    const res = await fetch(
+      `${server.baseUrl}/auth/callback?code=secret-auth-code&state=xyz`,
+    );
+
+    expect(res.status).toBe(500);
+    expect(errorSpy).toHaveBeenCalledOnce();
+    const log = format(...errorSpy.mock.calls[0]);
+    expect(log).toContain('Unhandled error on GET /auth/callback:');
+    expect(log).not.toContain('secret-auth-code');
+  });
+
+  it('returns 400 for a route param that cannot be percent-decoded', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const app = createTestApp();
+    app.get('/items/:id', (req, res) => {
+      res.json({ id: req.params.id });
+    });
+    server = await startServer(app);
+
+    const res = await fetch(`${server.baseUrl}/items/%E0`);
+
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error: 'Malformed URL' });
+    expect(errorSpy).not.toHaveBeenCalled();
   });
 
   it('keeps exposed client errors such as malformed JSON as 400', async () => {
