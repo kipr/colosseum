@@ -86,7 +86,7 @@ TEST_DATABASE_URL=postgres://colosseum:colosseum@localhost:5432/colosseum_test
 
 `.env.example` already includes those database URLs. Inside a devcontainer the hostname is `postgres` rather than `localhost`.
 
-`CLIENT_URL` is the browser-facing Vite origin used for CORS (default `http://localhost:5173`). Writes are accepted from whatever address the app is opened at (`localhost`, `127.0.0.1`, or a LAN IP), because Vite forwards the browser's host to Express. In production, the required `APP_URL` is the public HTTPS URL.
+`CLIENT_URL` is the browser-facing origin used for CORS (default `http://localhost:5173`). In development, Vite also lets Express recognize same-origin writes from `localhost`, `127.0.0.1`, or a LAN IP by forwarding the request host and the scheme of the connection to Vite. If a tunnel or proxy terminates HTTPS before Vite, set `CLIENT_URL` to the browser-facing HTTPS origin. In production, set `APP_URL` to the canonical public HTTPS URL and use that address for writes; deployment aliases are not trusted write origins.
 
 ### 4. Start PostgreSQL
 
@@ -302,7 +302,7 @@ The application uses PostgreSQL with the following tables:
 
 ## API Endpoints
 
-Writes require an `Origin` equal to the origin the request was sent to, or to the configured `CLIENT_URL` (development) or `APP_URL` (production). If `Origin` is absent, the `Referer` origin is checked instead. This also applies to scripts calling write endpoints; they still need the usual authentication.
+Writes require an `Origin` matching `APP_URL` in production, or `CLIENT_URL` or the request's own origin in development. If `Origin` is absent, the `Referer` origin is checked instead. This also applies to scripts calling write endpoints; they still need the usual authentication.
 
 ### Authentication
 

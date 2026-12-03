@@ -69,7 +69,9 @@ app.use(
     credentials: true,
   }),
 );
-app.use(csrfProtection(trustedOrigin));
+// In production, use APP_URL alone rather than relying on ingress to sanitize
+// the forwarded host and scheme. Vite replaces those headers in development.
+app.use(csrfProtection(trustedOrigin, { allowRequestOrigin: !isProduction }));
 // Increase body size limit to 10MB for image uploads (game areas images stored as base64)
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));

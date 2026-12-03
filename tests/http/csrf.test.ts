@@ -1,8 +1,7 @@
 /**
  * HTTP tests for the CSRF origin check.
  *
- * X-Forwarded-Host stands in for Vite's dev proxy (and Cloud Run's front end),
- * which forwards the Host the browser used; fetch cannot set Host itself.
+ * Forwarded headers stand in for Vite's sanitized proxy metadata.
  */
 import { format } from 'node:util';
 import express from 'express';
@@ -23,11 +22,16 @@ import { startServer, TestServerHandle } from './helpers/testServer';
 const CLIENT_URL = 'http://localhost:5173';
 const LAN_HOST = '192.168.1.10:5173';
 const LAN_ORIGIN = `http://${LAN_HOST}`;
+const APP_ORIGIN = 'https://app.example.org';
 
-function createApp(trustProxy: boolean) {
+function createApp(trustProxy: boolean, production = false) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 'loopback');
-  app.use(csrfProtection(CLIENT_URL));
+  app.use(
+    production
+      ? csrfProtection(APP_ORIGIN)
+      : csrfProtection(CLIENT_URL, { allowRequestOrigin: true }),
+  );
   app.all('/write', (_req, res) => {
     res.sendStatus(204);
   });
@@ -46,16 +50,19 @@ async function send(
 describe('csrfProtection', () => {
   let proxied: TestServerHandle;
   let direct: TestServerHandle;
+  let production: TestServerHandle;
   let warnSpy: MockInstance<typeof console.warn>;
 
   beforeAll(async () => {
     proxied = await startServer(createApp(true));
     direct = await startServer(createApp(false));
+    production = await startServer(createApp(true, true));
   });
 
   afterAll(async () => {
     await proxied?.close();
     await direct?.close();
+    await production?.close();
   });
 
   beforeEach(() => {
@@ -95,14 +102,7 @@ describe('csrfProtection', () => {
         'X-Forwarded-Proto': 'https',
       },
     ],
-    [
-      'the first entry of a chained X-Forwarded-Proto',
-      {
-        Origin: 'https://foo-5173.app.github.dev',
-        'X-Forwarded-Host': 'foo-5173.app.github.dev',
-        'X-Forwarded-Proto': 'https,http',
-      },
-    ],
+
     [
       'a Referer on the forwarded host when Origin is absent',
       { Referer: `${LAN_ORIGIN}/judge`, 'X-Forwarded-Host': LAN_HOST },
@@ -170,6 +170,14 @@ describe('csrfProtection', () => {
     expect(
       await send(direct, { Origin: LAN_ORIGIN, 'X-Forwarded-Host': LAN_HOST }),
     ).toBe(403);
+  });
+
+  it('defaults to the configured origin even for a same-origin request on another host', async () => {
+    expect(await send(production, { Origin: production.baseUrl })).toBe(403);
+    expect(await send(production, { Origin: APP_ORIGIN })).toBe(204);
+    expect(await send(production, { Referer: `${APP_ORIGIN}/judge` })).toBe(
+      204,
+    );
   });
 
   it('logs the received and expected origins on rejection', async () => {

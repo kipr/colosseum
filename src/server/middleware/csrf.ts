@@ -1,14 +1,8 @@
 import type { Request, RequestHandler } from 'express';
 
 /**
- * The origin the browser sent this request to: protocol plus Host, or plus
- * X-Forwarded-Host/-Proto when Express's "trust proxy" trusts the immediate
- * peer (Vite's dev proxy, Cloud Run's front end).
- *
- * Trusting these headers is safe for a CSRF check. A browser sets Host from
- * the URL it targets, and a cross-site page cannot add X-Forwarded-* headers
- * without a CORS preflight, which the server's CORS policy refuses for foreign
- * origins. Only non-browser clients can forge them, and those are not CSRF.
+ * Enable this fallback only when any trusted proxy replaces the forwarded host
+ * and protocol rather than passing client-supplied values through.
  */
 function requestOrigin(req: Request): string | undefined {
   // Anything other than http(s) would serialize to the opaque origin "null".
@@ -17,7 +11,10 @@ function requestOrigin(req: Request): string | undefined {
   return URL.parse(`${req.protocol}://${req.host}`)?.origin;
 }
 
-export function csrfProtection(trustedOrigin: string): RequestHandler {
+export function csrfProtection(
+  trustedOrigin: string,
+  { allowRequestOrigin = false } = {},
+): RequestHandler {
   return (req, res, next) => {
     if (
       req.method === 'GET' ||
@@ -38,7 +35,7 @@ export function csrfProtection(trustedOrigin: string): RequestHandler {
       }
     }
 
-    const ownOrigin = requestOrigin(req);
+    const ownOrigin = allowRequestOrigin ? requestOrigin(req) : undefined;
     if (
       source !== undefined &&
       (source === trustedOrigin || source === ownOrigin)
