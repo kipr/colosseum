@@ -84,6 +84,8 @@ TEST_DATABASE_URL=postgres://colosseum:colosseum@localhost:5432/colosseum_test
 
 `.env.example` already includes those database URLs. Inside a devcontainer the hostname is `postgres` rather than `localhost`.
 
+Set `CLIENT_URL` to the browser-facing Vite origin (default `http://localhost:5173`). If your existing `.env` still sets it to `http://localhost:3000`, update it or remove the override. In production, the required `APP_URL` is the public HTTPS URL.
+
 ### 4. Start PostgreSQL
 
 Do not auto-start Compose from `npm run dev`. Start it first:
@@ -167,7 +169,7 @@ npm run build
 npm start
 ```
 
-In production, Express serves the built React app at `http://localhost:3000`.
+In production, Express serves the built React app and API together at the public HTTPS `APP_URL`.
 
 **Important**: When running the Vite + Express pair, always use `http://localhost:5173` (Vite) for the frontend, NOT port 3000.
 
@@ -298,12 +300,14 @@ The application uses PostgreSQL with the following tables:
 
 ## API Endpoints
 
+Writes require an `Origin` matching the configured browser origin exactly, or a matching `Referer` origin if `Origin` is absent. This also applies to scripts calling write endpoints; they still need the usual authentication.
+
 ### Authentication
 
 - `GET /auth/google` - Initiate Google OAuth
 - `GET /auth/google/callback` - OAuth callback
 - `GET /auth/user` - Get current user
-- `GET /auth/logout` - Logout
+- `POST /auth/logout` - Log out (returns `204 No Content`)
 
 ### Events
 

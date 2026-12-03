@@ -20,7 +20,7 @@ interface AuthContextType {
   loading: boolean;
   serverAvailable: boolean;
   checkAuth: () => Promise<void>;
-  logout: () => void;
+  logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -73,8 +73,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const logout = () => {
-    window.location.href = '/auth/logout';
+  const logout = async () => {
+    try {
+      await apiFetch('/auth/logout', { method: 'POST' });
+      window.location.assign('/');
+    } catch (error) {
+      console.error('Logout failed:', error);
+      alert('Could not log out. Please try again.');
+    }
   };
 
   useEffect(() => {

@@ -76,6 +76,7 @@ const MOUNTS: [string, Router][] = [
 /** Mutating routes that intentionally write no audit entry. */
 const EXEMPT: Record<string, string> = {
   'POST /audit': 'writes the audit entry itself',
+  'POST /auth/logout': 'ends the session without changing tournament data',
   'POST /scoresheet/templates/:id/verify':
     'judge sign-in; mints a session and changes no rows',
   'POST /chat/events/:eventId/messages':

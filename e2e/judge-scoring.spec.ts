@@ -221,6 +221,20 @@ test.describe('Judge Scoring E2E', () => {
     await expect(page).toHaveURL(/\/judge/);
   });
 
+  test('does not mint a judge session for an untrusted origin', async ({
+    request,
+  }) => {
+    const response = await request.post(
+      `/scoresheet/templates/${templateId}/verify`,
+      {
+        headers: { Origin: 'https://untrusted.example' },
+        data: { accessCode: ACCESS_CODE },
+      },
+    );
+    expect(response.status()).toBe(403);
+    expect(response.headers()['set-cookie']).toBeUndefined();
+  });
+
   /* ── 3. Access-code verification + sessionStorage handoff ──────── */
 
   test('valid access code stores template in sessionStorage and navigates to /scoresheet', async ({

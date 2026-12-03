@@ -120,7 +120,7 @@ router.get('/access-denied', (req: Request, res: Response) => {
 });
 
 // Logout
-router.get('/logout', (req: Request, res: Response) => {
+router.post('/logout', (req: Request, res: Response) => {
   req.logout((err) => {
     if (err) {
       console.error('Logout error:', err);
@@ -136,13 +136,7 @@ router.get('/logout', (req: Request, res: Response) => {
       // Clear the session cookie
       res.clearCookie('connect.sid');
 
-      // In development, redirect to Vite dev server
-      // Use APP_URL for custom domain in production
-      const isDev = process.env.NODE_ENV !== 'production';
-      const baseUrl = isDev
-        ? 'http://localhost:5173'
-        : process.env.APP_URL || '';
-      res.redirect(`${baseUrl}/`);
+      res.status(204).end();
     });
   });
 });
