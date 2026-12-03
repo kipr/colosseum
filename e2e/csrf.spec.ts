@@ -23,7 +23,7 @@ test.describe('CSRF protection', () => {
     await closeE2eDb();
   });
 
-  test('only accepts writes from the configured browser origin', async ({
+  test("only accepts writes from the app's own origin", async ({
     context,
     baseURL,
   }) => {

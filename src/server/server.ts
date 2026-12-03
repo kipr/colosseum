@@ -58,10 +58,9 @@ app.get('/health', (req: Request, res: Response) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// Trust Cloud Run's load balancer
-if (isProduction) {
-  app.set('trust proxy', 1);
-}
+// Trust Cloud Run's load balancer in production. In development, trust Vite's
+// proxy on the same machine, which forwards the browser's Host and client IP.
+app.set('trust proxy', isProduction ? 1 : 'loopback');
 
 // Middleware
 app.use(

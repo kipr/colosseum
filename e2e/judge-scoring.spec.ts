@@ -235,6 +235,24 @@ test.describe('Judge Scoring E2E', () => {
     expect(response.headers()['set-cookie']).toBeUndefined();
   });
 
+  test('verifies an access code from a host other than CLIENT_URL', async ({
+    request,
+    baseURL,
+  }) => {
+    // Judges' tablets reach the dev stack by IP, not the configured
+    // localhost origin. Vite forwards the Host they used to Express.
+    const url = new URL(baseURL!);
+    url.hostname = '127.0.0.1';
+    const response = await request.post(
+      new URL(`/scoresheet/templates/${templateId}/verify`, url).href,
+      {
+        headers: { Origin: url.origin },
+        data: { accessCode: ACCESS_CODE },
+      },
+    );
+    expect(response.status()).toBe(200);
+  });
+
   /* ── 3. Access-code verification + sessionStorage handoff ──────── */
 
   test('valid access code stores template in sessionStorage and navigates to /scoresheet', async ({

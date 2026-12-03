@@ -10,6 +10,9 @@ const apiTarget = process.env.COLOSSEUM_API_URL || 'http://localhost:3000';
 const createProxyConfig = (target: string) => ({
   target,
   changeOrigin: true,
+  // Forward the browser's Host (X-Forwarded-Host) so the server's CSRF check
+  // accepts writes from whatever address the app was opened at.
+  xfwd: true,
   configure: (proxy: any) => {
     proxy.on('error', (err: any, _req: any, res: any) => {
       // Silently handle connection refused errors (backend not ready yet)
