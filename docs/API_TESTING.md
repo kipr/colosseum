@@ -11,7 +11,17 @@ This document provides curl commands to test all new tournament management endpo
 ```bash
 # Set your auth cookie (get this from browser DevTools after logging in)
 export COOKIE="connect.sid=COOKIE_VALUE"
+
+# Set the browser origin trusted by the API (default for local development)
+export ORIGIN="http://localhost:5173"
 ```
+
+Write requests need a trusted `Origin` or `Referer` even if they don't use a
+session cookie. The examples send `Origin` explicitly because curl doesn't add
+it automatically. If you get `403` with `Invalid request origin`, make sure
+`ORIGIN` matches the origin of the server's `CLIENT_URL` in development or
+`APP_URL` in production: use the scheme, host, and port (if non-default), with
+no path or trailing slash. The local API requests still go to port 3000.
 
 ## Events API
 
@@ -26,6 +36,7 @@ curl -X GET http://localhost:3000/events \
 
 ```bash
 curl -X POST http://localhost:3000/events \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -48,6 +59,7 @@ curl -X GET http://localhost:3000/events/1 \
 
 ```bash
 curl -X PATCH http://localhost:3000/events/1 \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -60,6 +72,7 @@ curl -X PATCH http://localhost:3000/events/1 \
 
 ```bash
 curl -X DELETE http://localhost:3000/events/1 \
+  -H "Origin: $ORIGIN" \
   -H "Cookie: $COOKIE"
 ```
 
@@ -81,6 +94,7 @@ curl -X GET http://localhost:3000/teams/1
 
 ```bash
 curl -X POST http://localhost:3000/teams \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -94,6 +108,7 @@ curl -X POST http://localhost:3000/teams \
 
 ```bash
 curl -X POST http://localhost:3000/teams/bulk \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -110,6 +125,7 @@ curl -X POST http://localhost:3000/teams/bulk \
 
 ```bash
 curl -X PATCH http://localhost:3000/teams/1 \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -121,6 +137,7 @@ curl -X PATCH http://localhost:3000/teams/1 \
 
 ```bash
 curl -X PATCH http://localhost:3000/teams/1/check-in \
+  -H "Origin: $ORIGIN" \
   -H "Cookie: $COOKIE"
 ```
 
@@ -130,6 +147,7 @@ Set status back to `registered` (automatically clears `checked_in_at` timestamp)
 
 ```bash
 curl -X PATCH http://localhost:3000/teams/1 \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -141,6 +159,7 @@ curl -X PATCH http://localhost:3000/teams/1 \
 
 ```bash
 curl -X PATCH http://localhost:3000/teams/event/1/check-in/bulk \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -154,6 +173,7 @@ Response: `{ "updated": 3 }` or `{ "updated": 2, "not_found": [103] }` if some t
 
 ```bash
 curl -X DELETE http://localhost:3000/teams/1 \
+  -H "Origin: $ORIGIN" \
   -H "Cookie: $COOKIE"
 ```
 
@@ -175,6 +195,7 @@ curl -X GET http://localhost:3000/seeding/scores/event/1
 
 ```bash
 curl -X POST http://localhost:3000/seeding/scores \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -d '{
     "team_id": 1,
@@ -187,6 +208,7 @@ curl -X POST http://localhost:3000/seeding/scores \
 
 ```bash
 curl -X PATCH http://localhost:3000/seeding/scores/1 \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -198,6 +220,7 @@ curl -X PATCH http://localhost:3000/seeding/scores/1 \
 
 ```bash
 curl -X DELETE http://localhost:3000/seeding/scores/1 \
+  -H "Origin: $ORIGIN" \
   -H "Cookie: $COOKIE"
 ```
 
@@ -211,6 +234,7 @@ curl -X GET http://localhost:3000/seeding/rankings/event/1
 
 ```bash
 curl -X POST http://localhost:3000/seeding/rankings/recalculate/1 \
+  -H "Origin: $ORIGIN" \
   -H "Cookie: $COOKIE"
 ```
 
@@ -232,6 +256,7 @@ curl -X GET http://localhost:3000/brackets/1
 
 ```bash
 curl -X POST http://localhost:3000/brackets \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -245,6 +270,7 @@ curl -X POST http://localhost:3000/brackets \
 
 ```bash
 curl -X PATCH http://localhost:3000/brackets/1 \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -256,6 +282,7 @@ curl -X PATCH http://localhost:3000/brackets/1 \
 
 ```bash
 curl -X DELETE http://localhost:3000/brackets/1 \
+  -H "Origin: $ORIGIN" \
   -H "Cookie: $COOKIE"
 ```
 
@@ -263,6 +290,7 @@ curl -X DELETE http://localhost:3000/brackets/1 \
 
 ```bash
 curl -X POST http://localhost:3000/brackets/1/entries \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -275,6 +303,7 @@ curl -X POST http://localhost:3000/brackets/1/entries \
 
 ```bash
 curl -X POST http://localhost:3000/brackets/1/entries \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -287,6 +316,7 @@ curl -X POST http://localhost:3000/brackets/1/entries \
 
 ```bash
 curl -X DELETE http://localhost:3000/brackets/1/entries/1 \
+  -H "Origin: $ORIGIN" \
   -H "Cookie: $COOKIE"
 ```
 
@@ -300,6 +330,7 @@ curl -X GET http://localhost:3000/brackets/1/games
 
 ```bash
 curl -X POST http://localhost:3000/brackets/1/games \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -316,6 +347,7 @@ curl -X POST http://localhost:3000/brackets/1/games \
 
 ```bash
 curl -X PATCH http://localhost:3000/brackets/games/1 \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -331,6 +363,7 @@ curl -X PATCH http://localhost:3000/brackets/games/1 \
 
 ```bash
 curl -X POST http://localhost:3000/brackets/games/1/advance \
+  -H "Origin: $ORIGIN" \
   -H "Cookie: $COOKIE"
 ```
 
@@ -350,6 +383,7 @@ curl -X GET "http://localhost:3000/brackets/templates?bracket_size=8"
 
 ```bash
 curl -X POST http://localhost:3000/brackets/templates \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -384,6 +418,7 @@ curl -X GET "http://localhost:3000/queue/event/1?status=queued"
 
 ```bash
 curl -X POST http://localhost:3000/queue \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -398,6 +433,7 @@ curl -X POST http://localhost:3000/queue \
 
 ```bash
 curl -X POST http://localhost:3000/queue \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -411,6 +447,7 @@ curl -X POST http://localhost:3000/queue \
 
 ```bash
 curl -X PATCH http://localhost:3000/queue/1 \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -423,6 +460,7 @@ curl -X PATCH http://localhost:3000/queue/1 \
 
 ```bash
 curl -X PATCH http://localhost:3000/queue/1/call \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -436,6 +474,7 @@ Reset status to `queued` (automatically clears `called_at` timestamp):
 
 ```bash
 curl -X PATCH http://localhost:3000/queue/1 \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -447,6 +486,7 @@ curl -X PATCH http://localhost:3000/queue/1 \
 
 ```bash
 curl -X DELETE http://localhost:3000/queue/1 \
+  -H "Origin: $ORIGIN" \
   -H "Cookie: $COOKIE"
 ```
 
@@ -477,6 +517,7 @@ curl -X GET http://localhost:3000/audit/entity/team/1 \
 
 ```bash
 curl -X POST http://localhost:3000/audit \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -503,6 +544,7 @@ curl -X GET http://localhost:3000/documentation-scores/categories/event/1 \
 
 ```bash
 curl -X POST http://localhost:3000/documentation-scores/categories \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -518,6 +560,7 @@ curl -X POST http://localhost:3000/documentation-scores/categories \
 
 ```bash
 curl -X PATCH http://localhost:3000/documentation-scores/categories/1 \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -530,6 +573,7 @@ curl -X PATCH http://localhost:3000/documentation-scores/categories/1 \
 
 ```bash
 curl -X DELETE http://localhost:3000/documentation-scores/categories/1 \
+  -H "Origin: $ORIGIN" \
   -H "Cookie: $COOKIE"
 ```
 
@@ -553,6 +597,7 @@ Creates or updates sub-scores for a team. `overall_score` is computed server-sid
 
 ```bash
 curl -X PUT http://localhost:3000/documentation-scores/event/1/team/1 \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -567,6 +612,7 @@ curl -X PUT http://localhost:3000/documentation-scores/event/1/team/1 \
 
 ```bash
 curl -X DELETE http://localhost:3000/documentation-scores/event/1/team/1 \
+  -H "Origin: $ORIGIN" \
   -H "Cookie: $COOKIE"
 ```
 
@@ -720,12 +766,14 @@ Here's a complete test sequence to verify the entire workflow:
 ```bash
 # 1. Create an event
 curl -X POST http://localhost:3000/events \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{"name": "Test Tournament", "event_date": "2026-03-15"}'
 
 # 2. Bulk create teams
 curl -X POST http://localhost:3000/teams/bulk \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{
@@ -740,40 +788,76 @@ curl -X POST http://localhost:3000/teams/bulk \
 
 # 2b. Bulk check in teams
 curl -X PATCH http://localhost:3000/teams/event/1/check-in/bulk \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{"team_numbers": [1, 2, 3, 4]}'
 
 # 3. Submit seeding scores (as judge - no auth)
-curl -X POST http://localhost:3000/seeding/scores -H "Content-Type: application/json" -d '{"team_id": 1, "round_number": 1, "score": 100}'
-curl -X POST http://localhost:3000/seeding/scores -H "Content-Type: application/json" -d '{"team_id": 1, "round_number": 2, "score": 120}'
-curl -X POST http://localhost:3000/seeding/scores -H "Content-Type: application/json" -d '{"team_id": 2, "round_number": 1, "score": 110}'
-curl -X POST http://localhost:3000/seeding/scores -H "Content-Type: application/json" -d '{"team_id": 2, "round_number": 2, "score": 105}'
+curl -X POST http://localhost:3000/seeding/scores \
+  -H "Origin: $ORIGIN" \
+  -H "Content-Type: application/json" \
+  -d '{"team_id": 1, "round_number": 1, "score": 100}'
+curl -X POST http://localhost:3000/seeding/scores \
+  -H "Origin: $ORIGIN" \
+  -H "Content-Type: application/json" \
+  -d '{"team_id": 1, "round_number": 2, "score": 120}'
+curl -X POST http://localhost:3000/seeding/scores \
+  -H "Origin: $ORIGIN" \
+  -H "Content-Type: application/json" \
+  -d '{"team_id": 2, "round_number": 1, "score": 110}'
+curl -X POST http://localhost:3000/seeding/scores \
+  -H "Origin: $ORIGIN" \
+  -H "Content-Type: application/json" \
+  -d '{"team_id": 2, "round_number": 2, "score": 105}'
 
 # 4. Recalculate rankings
-curl -X POST http://localhost:3000/seeding/rankings/recalculate/1 -H "Cookie: $COOKIE"
+curl -X POST http://localhost:3000/seeding/rankings/recalculate/1 \
+  -H "Origin: $ORIGIN" \
+  -H "Cookie: $COOKIE"
 
 # 5. View rankings
 curl -X GET http://localhost:3000/seeding/rankings/event/1
 
 # 6. Create a bracket
 curl -X POST http://localhost:3000/brackets \
+  -H "Origin: $ORIGIN" \
   -H "Content-Type: application/json" \
   -H "Cookie: $COOKIE" \
   -d '{"event_id": 1, "name": "Main Bracket", "bracket_size": 4}'
 
 # 7. Add entries
-curl -X POST http://localhost:3000/brackets/1/entries -H "Content-Type: application/json" -H "Cookie: $COOKIE" -d '{"team_id": 1, "seed_position": 1}'
-curl -X POST http://localhost:3000/brackets/1/entries -H "Content-Type: application/json" -H "Cookie: $COOKIE" -d '{"team_id": 2, "seed_position": 2}'
+curl -X POST http://localhost:3000/brackets/1/entries \
+  -H "Origin: $ORIGIN" \
+  -H "Content-Type: application/json" \
+  -H "Cookie: $COOKIE" \
+  -d '{"team_id": 1, "seed_position": 1}'
+curl -X POST http://localhost:3000/brackets/1/entries \
+  -H "Origin: $ORIGIN" \
+  -H "Content-Type: application/json" \
+  -H "Cookie: $COOKIE" \
+  -d '{"team_id": 2, "seed_position": 2}'
 
 # 8. Add seeding to queue
-curl -X POST http://localhost:3000/queue -H "Content-Type: application/json" -H "Cookie: $COOKIE" -d '{"event_id": 1, "queue_type": "seeding", "seeding_team_id": 3, "seeding_round": 1}'
+curl -X POST http://localhost:3000/queue \
+  -H "Origin: $ORIGIN" \
+  -H "Content-Type: application/json" \
+  -H "Cookie: $COOKIE" \
+  -d '{"event_id": 1, "queue_type": "seeding", "seeding_team_id": 3, "seeding_round": 1}'
 
 # 9. View queue
 curl -X GET http://localhost:3000/queue/event/1
 
 # 10. Documentation scores (optional)
-curl -X POST http://localhost:3000/documentation-scores/categories -H "Content-Type: application/json" -H "Cookie: $COOKIE" -d '{"event_id": 1, "ordinal": 1, "name": "Code Quality", "weight": 1, "max_score": 20}'
-curl -X PUT http://localhost:3000/documentation-scores/event/1/team/1 -H "Content-Type: application/json" -H "Cookie: $COOKIE" -d '{"sub_scores": [{"category_id": 1, "score": 15}]}'
+curl -X POST http://localhost:3000/documentation-scores/categories \
+  -H "Origin: $ORIGIN" \
+  -H "Content-Type: application/json" \
+  -H "Cookie: $COOKIE" \
+  -d '{"event_id": 1, "ordinal": 1, "name": "Code Quality", "weight": 1, "max_score": 20}'
+curl -X PUT http://localhost:3000/documentation-scores/event/1/team/1 \
+  -H "Origin: $ORIGIN" \
+  -H "Content-Type: application/json" \
+  -H "Cookie: $COOKIE" \
+  -d '{"sub_scores": [{"category_id": 1, "score": 15}]}'
 curl -X GET http://localhost:3000/documentation-scores/event/1
 ```

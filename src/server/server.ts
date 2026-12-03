@@ -29,30 +29,49 @@ import queueRoutes from './routes/queue';
 import auditRoutes from './routes/audit';
 import documentationScoresRoutes from './routes/documentationScores';
 import awardsRoutes from './routes/awards';
+import { csrfProtection } from './middleware/csrf';
 import { errorHandler } from './middleware/errorHandler';
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 const isProduction = process.env.NODE_ENV === 'production';
+const browserUrl = isProduction
+  ? process.env.APP_URL
+  : process.env.CLIENT_URL || 'http://localhost:5173';
+const browserUrlParsed = browserUrl && URL.parse(browserUrl);
+if (
+  !browserUrlParsed ||
+  (browserUrlParsed.protocol !== 'https:' &&
+    (isProduction || browserUrlParsed.protocol !== 'http:'))
+) {
+  throw new Error(
+    isProduction
+      ? 'APP_URL must be a valid HTTPS URL in production.'
+      : 'CLIENT_URL must be a valid HTTP or HTTPS URL.',
+  );
+}
+const trustedOrigin = browserUrlParsed.origin;
 
 // Keep health checks DB-free by handling them before session/auth middleware.
 app.get('/health', (req: Request, res: Response) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// Trust Cloud Run's load balancer
-if (isProduction) {
-  app.set('trust proxy', 1);
-}
+// Trust Cloud Run's load balancer in production. In development, trust Vite's
+// proxy on the same machine, which forwards the browser's Host and client IP.
+app.set('trust proxy', isProduction ? 1 : 'loopback');
 
 // Middleware
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:3000',
+    origin: trustedOrigin,
     credentials: true,
   }),
 );
+// In production, use APP_URL alone rather than relying on ingress to sanitize
+// the forwarded host and scheme. Vite replaces those headers in development.
+app.use(csrfProtection(trustedOrigin, { allowRequestOrigin: !isProduction }));
 // Increase body size limit to 10MB for image uploads (game areas images stored as base64)
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));

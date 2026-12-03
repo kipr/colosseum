@@ -48,6 +48,7 @@ export function setupPassport() {
         clientID: process.env.GOOGLE_CLIENT_ID || '',
         clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
         callbackURL: getGoogleCallbackUrl(),
+        state: true,
       },
       // Google tokens are not used after sign-in (no Google APIs are called),
       // so they are discarded rather than stored.
