@@ -1,26 +1,34 @@
 import { defineConfig, devices } from '@playwright/test';
 import { resolveTestDatabaseUrl } from './config/testDatabaseUrl';
+import {
+  E2E_API_PORT,
+  E2E_API_URL,
+  E2E_CLIENT_PORT,
+  E2E_CLIENT_URL,
+} from './e2e/helpers/ports';
 import { E2E_SESSION_SECRET } from './e2e/helpers/session';
 
 /**
  * The suite runs its own Express and Vite on dedicated ports against the test
  * database, so it can run while `npm run dev` serves the dev database on
  * 3000/5173. Reusing a server on those ports would seed and truncate the
- * developer's tournament data.
+ * developer's tournament data. The ports live in `e2e/helpers/ports.ts`.
  */
-const API_PORT = 3001;
-const CLIENT_PORT = 5174;
-const API_URL = `http://localhost:${API_PORT}`;
-const CLIENT_URL = `http://localhost:${CLIENT_PORT}`;
-
 export default defineConfig({
   testDir: './e2e',
-  // Specs share colosseum_test.public, one Vite transform pipeline, and one
-  // Express process. Parallel workers race on rows, lazy-route compiles, and
-  // production rate limiters — which shows up as a different spec failing
-  // each run. Isolation is file-serial on a single worker, matching CI.
+  // Spec files run in parallel workers against one Express, one Vite and
+  // colosseum_test.public; the tests inside a file stay serial. That holds
+  // only while every spec:
+  //   - seeds its own event (and other rows) and reaches them by ID, never by
+  //     "the first/only event";
+  //   - cleans up by the IDs it created, and never TRUNCATEs or runs an
+  //     unscoped DELETE (tests/e2eSpecIsolation.test.ts checks this);
+  //   - suffixes values unique across the database or looked up globally
+  //     (access codes, documentation category names) with uniqueSuffix().
+  // Rate limiters are off on the e2e server, and globalSetup warms Vite's lazy
+  // routes before workers start. Pass `--workers=1` to debug serially.
   fullyParallel: false,
-  workers: 1,
+  workers: process.env.CI ? 2 : '50%',
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: 'html',
@@ -30,7 +38,7 @@ export default defineConfig({
     timeout: 10_000,
   },
   use: {
-    baseURL: CLIENT_URL,
+    baseURL: E2E_CLIENT_URL,
     trace: 'on-first-retry',
   },
   projects: [
@@ -44,13 +52,13 @@ export default defineConfig({
       // Plain ts-node, not `npm run dev:server` (nodemon). A spurious restart
       // mid-suite blanks the page and fails whichever spec is in flight.
       command: 'npx ts-node src/server/server.ts',
-      url: `${API_URL}/health`,
+      url: `${E2E_API_URL}/health`,
       reuseExistingServer: false,
       timeout: 30_000,
       env: {
-        PORT: String(API_PORT),
+        PORT: String(E2E_API_PORT),
         DATABASE_URL: resolveTestDatabaseUrl(),
-        CLIENT_URL,
+        CLIENT_URL: E2E_CLIENT_URL,
         SESSION_SECRET: E2E_SESSION_SECRET,
         COLOSSEUM_DISABLE_RATE_LIMIT: '1',
         // Keeps locale-formatted output deterministic. Database timestamps no
@@ -60,12 +68,12 @@ export default defineConfig({
       },
     },
     {
-      command: `npx vite --host 0.0.0.0 --port ${CLIENT_PORT}`,
-      url: CLIENT_URL,
+      command: `npx vite --host 0.0.0.0 --port ${E2E_CLIENT_PORT}`,
+      url: E2E_CLIENT_URL,
       reuseExistingServer: false,
       timeout: 30_000,
       env: {
-        COLOSSEUM_API_URL: API_URL,
+        COLOSSEUM_API_URL: E2E_API_URL,
       },
     },
   ],

@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test';
 import fields from '../templates/botball-2027-seeding-scoring-fields.json';
-import { closeE2eDb, e2eDb } from './helpers/db';
+import { closeE2eDb, e2eDb, uniqueSuffix } from './helpers/db';
 
-const title = '2027 Botball layout test';
-const accessCode = 'e2e-botball-2027-layout';
+const title = `2027 Botball layout test ${uniqueSuffix()}`;
+const accessCode = `e2e-botball-2027-layout-${uniqueSuffix()}`;
 let eventId: number;
 let templateId: number;
 

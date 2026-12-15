@@ -45,6 +45,16 @@ export default defineConfig({
     // Drifting to the next free port would let the e2e stack attach to the dev
     // stack's Vite (or the reverse), so a taken port has to be an error.
     strictPort: true,
+    // Transform the lazy route modules at startup instead of on first
+    // navigation. Parallel Playwright workers otherwise hit cold routes at the
+    // same moment. Paths are relative to `root`.
+    warmup: {
+      clientFiles: [
+        './main.tsx',
+        './pages/*.tsx',
+        './components/admin/*Tab.tsx',
+      ],
+    },
     proxy: {
       '^/api/.*': createProxyConfig(apiTarget),
       '^/auth/.*': createProxyConfig(apiTarget),

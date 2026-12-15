@@ -1,5 +1,5 @@
 import { test, expect, type Locator, type Page } from '@playwright/test';
-import { closeE2eDb, e2eDb } from './helpers/db';
+import { closeE2eDb, e2eDb, uniqueSuffix } from './helpers/db';
 
 /*
  * Header-click sorting on the public spectator tables: toggling, per-column
@@ -7,9 +7,9 @@ import { closeE2eDb, e2eDb } from './helpers/db';
  * both directions.
  */
 
-const EVENT_NAME = 'E2E Table Sorting Event';
-const CAT_A = 'E2E Sort Cat A';
-const CAT_B = 'E2E Sort Cat B';
+const EVENT_NAME = `E2E Table Sorting Event ${uniqueSuffix()}`;
+const CAT_A = `E2E Sort Cat A ${uniqueSuffix()}`;
+const CAT_B = `E2E Sort Cat B ${uniqueSuffix()}`;
 
 const TEAMS = {
   zeta: { number: 401, name: 'Zeta' },
@@ -21,6 +21,7 @@ const NAMES = Object.values(TEAMS).map((t) => t.name);
 
 let eventId: number;
 let bracketId: number;
+const catIds: number[] = [];
 const teamIds: Record<keyof typeof TEAMS, number> = {
   zeta: 0,
   emile: 0,
@@ -88,7 +89,6 @@ test.describe('Table sorting', () => {
     }
 
     // Documentation: Ellen is unscored; Émile has no Cat B sub-score.
-    const catIds: number[] = [];
     for (const [ordinal, name] of [CAT_A, CAT_B].entries()) {
       const cat = await db.run(
         `INSERT INTO documentation_categories (name, weight, max_score) VALUES (?, 1.0, 100) RETURNING id`,
@@ -139,9 +139,9 @@ test.describe('Table sorting', () => {
       'DELETE FROM event_documentation_categories WHERE event_id = ?',
       [eventId],
     );
-    await db.run('DELETE FROM documentation_categories WHERE name IN (?, ?)', [
-      CAT_A,
-      CAT_B,
+    await db.run('DELETE FROM documentation_categories WHERE id IN (?, ?)', [
+      catIds[0],
+      catIds[1],
     ]);
     await db.run(
       'DELETE FROM bracket_entries WHERE bracket_id IN (SELECT id FROM brackets WHERE event_id = ?)',

@@ -1,12 +1,12 @@
 import { test, expect, type Page, type BrowserContext } from '@playwright/test';
-import { closeE2eDb, e2eDb } from './helpers/db';
+import { closeE2eDb, e2eDb, uniqueSuffix } from './helpers/db';
 import {
   deleteSession,
   seedAdminSession,
   setSessionCookie,
 } from './helpers/session';
 
-const EVENT_NAME = `E2E Admin Queue Mgmt ${Date.now()}`;
+const EVENT_NAME = `E2E Admin Queue Mgmt ${uniqueSuffix()}`;
 const TEAM_A_NAME = 'E2E QMgmt Alpha';
 const TEAM_B_NAME = 'E2E QMgmt Beta';
 const TEAM_A_NUMBER = 801;

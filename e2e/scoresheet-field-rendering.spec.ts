@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
-import { closeE2eDb, e2eDb } from './helpers/db';
+import { closeE2eDb, e2eDb, uniqueSuffix } from './helpers/db';
 
 /* ------------------------------------------------------------------ */
 /*  Constants                                                         */
 /* ------------------------------------------------------------------ */
 
-const ACCESS_CODE = 'e2e-field-render-code';
-const EVENT_NAME = 'E2E Field Rendering Event';
-const TEMPLATE_NAME = 'E2E All Field Types';
+const ACCESS_CODE = `e2e-field-render-code-${uniqueSuffix()}`;
+const EVENT_NAME = `E2E Field Rendering Event ${uniqueSuffix()}`;
+const TEMPLATE_NAME = `E2E All Field Types ${uniqueSuffix()}`;
 
 /* ------------------------------------------------------------------ */
 /*  Shared state seeded in beforeAll                                  */
@@ -443,9 +443,9 @@ test.describe('Scoresheet Field Rendering', () => {
 /*  Default value rendering                                           */
 /* ------------------------------------------------------------------ */
 
-const DEFAULTS_ACCESS_CODE = 'e2e-field-defaults-code';
-const DEFAULTS_EVENT_NAME = 'E2E Field Defaults Event';
-const DEFAULTS_TEMPLATE_NAME = 'E2E Default Values';
+const DEFAULTS_ACCESS_CODE = `e2e-field-defaults-code-${uniqueSuffix()}`;
+const DEFAULTS_EVENT_NAME = `E2E Field Defaults Event ${uniqueSuffix()}`;
+const DEFAULTS_TEMPLATE_NAME = `E2E Default Values ${uniqueSuffix()}`;
 
 function buildDefaultValuesSchema() {
   return {

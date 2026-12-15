@@ -1,15 +1,15 @@
 import { test, expect } from '@playwright/test';
-import { closeE2eDb, e2eDb } from './helpers/db';
+import { closeE2eDb, e2eDb, uniqueSuffix } from './helpers/db';
 import { readSession, writeSession } from './helpers/session';
 
 /* ------------------------------------------------------------------ */
 /*  Constants                                                         */
 /* ------------------------------------------------------------------ */
 
-const ACCESS_CODE = 'e2e-judge-test-code';
+const ACCESS_CODE = `e2e-judge-test-code-${uniqueSuffix()}`;
 const WRONG_CODE = 'wrong-code-xyz';
-const EVENT_NAME = 'E2E Judge Scoring Event';
-const TEMPLATE_NAME = 'E2E Seeding Sheet';
+const EVENT_NAME = `E2E Judge Scoring Event ${uniqueSuffix()}`;
+const TEMPLATE_NAME = `E2E Seeding Sheet ${uniqueSuffix()}`;
 const TEAM_NAME = 'E2E Alpha Bots';
 const TEAM_NUMBER = 42;
 

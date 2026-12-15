@@ -1,5 +1,5 @@
 import { test, expect, type Page, type BrowserContext } from '@playwright/test';
-import { closeE2eDb, e2eDb } from './helpers/db';
+import { closeE2eDb, e2eDb, uniqueSuffix } from './helpers/db';
 import {
   deleteSession,
   seedAdminSession,
@@ -10,9 +10,9 @@ import {
 /*  Constants                                                         */
 /* ------------------------------------------------------------------ */
 
-const ACCESS_CODE = 'e2e-queue-test-code';
-const EVENT_NAME = 'E2E Seeding Queue Event';
-const TEMPLATE_NAME = 'E2E Queue Sheet';
+const ACCESS_CODE = `e2e-queue-test-code-${uniqueSuffix()}`;
+const EVENT_NAME = `E2E Seeding Queue Event ${uniqueSuffix()}`;
+const TEMPLATE_NAME = `E2E Queue Sheet ${uniqueSuffix()}`;
 const TEAM_A_NAME = 'Queue Bots Alpha';
 const TEAM_A_NUMBER = 101;
 const TEAM_B_NAME = 'Queue Bots Beta';
@@ -20,7 +20,7 @@ const TEAM_B_NUMBER = 102;
 
 const ADMIN_EMAIL = 'e2e-queue-admin@kipr.org';
 const ADMIN_NAME = 'E2E Queue Admin';
-const ADMIN_SID = `e2e-queue-admin-${Date.now()}`;
+const ADMIN_SID = `e2e-queue-admin-${uniqueSuffix()}`;
 
 /* ------------------------------------------------------------------ */
 /*  Shared state seeded in beforeAll                                  */
