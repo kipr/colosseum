@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import { e2eReadyPlugin } from './config/viteE2eReady';
+import { E2E_CLIENT_READY_PATH } from './e2e/helpers/ports';
 
 // The Playwright suite runs its own Express on a different port so it can use
 // the test database while `npm run dev` keeps the dev database on 3000.
@@ -26,7 +28,19 @@ const createProxyConfig = (target: string) => ({
 });
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    // Only the Playwright suite's Vite serves the readiness endpoint that
+    // e2e/globalSetup.ts waits on; `npm run dev` never exposes it.
+    ...(process.env.COLOSSEUM_E2E_READY === '1'
+      ? [
+          e2eReadyPlugin({
+            path: E2E_CLIENT_READY_PATH,
+            entries: ['/main.tsx'],
+          }),
+        ]
+      : []),
+  ],
   root: 'src/client',
   publicDir: '../../static',
   build: {
@@ -45,16 +59,6 @@ export default defineConfig({
     // Drifting to the next free port would let the e2e stack attach to the dev
     // stack's Vite (or the reverse), so a taken port has to be an error.
     strictPort: true,
-    // Transform the lazy route modules at startup instead of on first
-    // navigation. Parallel Playwright workers otherwise hit cold routes at the
-    // same moment. Paths are relative to `root`.
-    warmup: {
-      clientFiles: [
-        './main.tsx',
-        './pages/*.tsx',
-        './components/admin/*Tab.tsx',
-      ],
-    },
     proxy: {
       '^/api/.*': createProxyConfig(apiTarget),
       '^/auth/.*': createProxyConfig(apiTarget),

@@ -457,9 +457,12 @@ Spec files run in parallel across Playwright workers (half the CPU cores
 locally, two under `CI`), all sharing that one server pair and schema. The
 tests inside a file still run in order. To keep that safe, each spec seeds its
 own event and other rows, reaches and cleans them up by ID, never truncates or
-deletes without a `WHERE` (`tests/e2eSpecIsolation.test.ts` enforces this), and
-suffixes names, access codes, and other values that must be unique or that
-appear on shared listings with `uniqueSuffix()` from `e2e/helpers/db.ts`.
+deletes without a `WHERE` (`tests/e2eSpecIsolation.test.ts` checks every source
+file under `e2e/`), and suffixes names, access codes, and other values that
+must be unique or that appear on shared listings with `uniqueSuffix()` from
+`e2e/helpers/db.ts`. Before any worker starts, global setup waits (up to 60s)
+until the e2e Vite has transformed the whole client, lazy routes included, so
+the workers' first page loads don't all compile it at once.
 
 Before your first run, you will need to download Playwright's headless browser builds and their required OS libraries.
 This is not handled by `npm install`.

@@ -9,15 +9,13 @@
  * Playwright starts `webServer` before this file, so the e2e Express server has
  * already applied the schema through `initializeDatabase()`.
  *
- * It also warms the Vite client before any worker starts. Specs run in
- * parallel workers, and their first navigations would otherwise compile the
- * lazy routes on demand all at once.
+ * It then waits until Vite has transformed the whole client before any worker
+ * starts. Specs run in parallel workers, and their first navigations would
+ * otherwise compile the app on demand all at once.
  */
-import fs from 'fs';
-import path from 'path';
 import { Client } from 'pg';
 import { resolveTestDatabaseUrl } from '../config/testDatabaseUrl';
-import { E2E_CLIENT_URL } from './helpers/ports';
+import { E2E_CLIENT_READY_PATH, E2E_CLIENT_URL } from './helpers/ports';
 
 /**
  * The suite truncates every table it finds, so refuse to run anywhere that is
@@ -36,46 +34,49 @@ function assertTestDatabase(connectionString: string): void {
   }
 }
 
-const CLIENT_ROOT = path.resolve(__dirname, '..', 'src', 'client');
+/** How long Vite may take to transform the client from a cold cache. */
+const CLIENT_READY_TIMEOUT_MS = 60_000;
 
 /**
- * Module URLs, relative to Vite's root, for the entry point and every module
- * loaded through `React.lazy` (top-level pages and admin tabs).
+ * Block until Vite has transformed the whole client module graph, entry point
+ * and lazy routes included (see `config/viteE2eReady.ts`), so parallel workers
+ * do not all compile it on first navigation. Fetching `/` first runs the
+ * index.html transform the readiness walk does not cover.
  */
-function lazyModulePaths(): string[] {
-  const list = (dir: string, pattern: RegExp): string[] =>
-    fs
-      .readdirSync(path.join(CLIENT_ROOT, dir))
-      .filter((name) => pattern.test(name))
-      .map((name) => `/${dir}/${name}`);
-  return [
-    '/main.tsx',
-    '/App.tsx',
-    ...list('pages', /\.tsx$/),
-    ...list('components/admin', /Tab\.tsx$/),
-  ];
-}
+async function waitForClientReady(): Promise<void> {
+  const signal = AbortSignal.timeout(CLIENT_READY_TIMEOUT_MS);
+  try {
+    const page = await fetch(`${E2E_CLIENT_URL}/`, { signal });
+    await page.arrayBuffer();
+    if (!page.ok) {
+      throw new Error(`GET / returned ${page.status}`);
+    }
 
-/**
- * Request the page and each lazy module from Vite and wait for all of them,
- * so their transforms (and the static imports Vite pre-transforms alongside)
- * are done before the first spec navigates.
- */
-async function warmClient(): Promise<void> {
-  const urls = ['/', ...lazyModulePaths()].map((p) => `${E2E_CLIENT_URL}${p}`);
-  const failures: string[] = [];
-  await Promise.all(
-    urls.map(async (url) => {
-      const response = await fetch(url);
-      await response.arrayBuffer();
-      if (!response.ok) {
-        failures.push(`${url} -> ${response.status}`);
-      }
-    }),
-  );
-  if (failures.length > 0) {
+    const ready = await fetch(`${E2E_CLIENT_URL}${E2E_CLIENT_READY_PATH}`, {
+      signal,
+    });
+    const body = await ready.text();
+    if (!ready.ok) {
+      throw new Error(
+        `${E2E_CLIENT_READY_PATH} returned ${ready.status}: ${body}`,
+      );
+    }
+    if (!ready.headers.get('content-type')?.includes('application/json')) {
+      // Without the plugin, Vite's SPA fallback answers with index.html.
+      throw new Error(
+        `${E2E_CLIENT_READY_PATH} is not served; start Vite with ` +
+          'COLOSSEUM_E2E_READY=1 (see playwright.config.ts).',
+      );
+    }
+    const { modules } = JSON.parse(body) as { modules: number };
+    console.log(`Vite transformed ${modules} client modules.`);
+  } catch (error) {
+    const reason =
+      signal.aborted && error instanceof Error && error.name === 'TimeoutError'
+        ? `it was not ready within ${CLIENT_READY_TIMEOUT_MS / 1000}s`
+        : describeError(error);
     throw new Error(
-      `Vite could not serve the client modules:\n${failures.join('\n')}`,
+      `The e2e Vite server could not prepare the client: ${reason}`,
     );
   }
 }
@@ -112,7 +113,7 @@ async function globalSetup(): Promise<void> {
     await client.end();
   }
 
-  await warmClient();
+  await waitForClientReady();
 }
 
 /** pg reports a refused connection as an AggregateError with no message. */

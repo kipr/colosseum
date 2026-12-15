@@ -22,11 +22,13 @@ export default defineConfig({
   //   - seeds its own event (and other rows) and reaches them by ID, never by
   //     "the first/only event";
   //   - cleans up by the IDs it created, and never TRUNCATEs or runs an
-  //     unscoped DELETE (tests/e2eSpecIsolation.test.ts checks this);
+  //     unscoped DELETE (tests/e2eSpecIsolation.test.ts checks every source
+  //     file under e2e/);
   //   - suffixes values unique across the database or looked up globally
   //     (access codes, documentation category names) with uniqueSuffix().
-  // Rate limiters are off on the e2e server, and globalSetup warms Vite's lazy
-  // routes before workers start. Pass `--workers=1` to debug serially.
+  // Rate limiters are off on the e2e server, and globalSetup waits until Vite
+  // has transformed the whole client graph before workers start. Pass
+  // `--workers=1` to debug serially.
   fullyParallel: false,
   workers: process.env.CI ? 2 : '50%',
   forbidOnly: !!process.env.CI,
@@ -74,6 +76,8 @@ export default defineConfig({
       timeout: 30_000,
       env: {
         COLOSSEUM_API_URL: E2E_API_URL,
+        // Serves the endpoint globalSetup waits on (config/viteE2eReady.ts).
+        COLOSSEUM_E2E_READY: '1',
       },
     },
   ],
