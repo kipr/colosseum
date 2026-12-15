@@ -291,6 +291,7 @@ export default function ScoreSheetWizard({
               onClick={() => setSheetType('seeding')}
               style={{
                 flex: 1,
+                height: 'auto',
                 padding: '2rem',
                 display: 'flex',
                 flexDirection: 'column',
@@ -309,6 +310,7 @@ export default function ScoreSheetWizard({
               onClick={() => setSheetType('double_seeding')}
               style={{
                 flex: 1,
+                height: 'auto',
                 padding: '2rem',
                 display: 'flex',
                 flexDirection: 'column',
@@ -327,6 +329,7 @@ export default function ScoreSheetWizard({
               onClick={() => setSheetType('de')}
               style={{
                 flex: 1,
+                height: 'auto',
                 padding: '2rem',
                 display: 'flex',
                 flexDirection: 'column',
