@@ -48,3 +48,16 @@ export async function closeE2eDb(): Promise<void> {
     await closing.end();
   }
 }
+
+/**
+ * A token unique to this worker process and run. Specs run in parallel workers
+ * against one schema, so append it to any value that must be unique across the
+ * whole database (Google IDs, documentation category names, session IDs), that
+ * the app looks up globally (judge access codes), or that a spec locates on a
+ * page listing every event's data (event and template names on /judge and
+ * /spectator). Otherwise another spec's rows, or a second copy of the same spec
+ * under `--repeat-each`, match the same locator or constraint.
+ */
+export function uniqueSuffix(): string {
+  return `${process.pid}-${Date.now()}`;
+}

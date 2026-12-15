@@ -1,17 +1,19 @@
 import { test, expect } from '@playwright/test';
-import { closeE2eDb, e2eDb } from './helpers/db';
+import { closeE2eDb, e2eDb, uniqueSuffix } from './helpers/db';
 
 /* ------------------------------------------------------------------ */
 /*  Constants                                                         */
 /* ------------------------------------------------------------------ */
 
-const ACTIVE_EVENT_NAME = 'E2E Spectator Active Event';
-const RELEASED_EVENT_NAME = 'E2E Spectator Released Event';
+const ACTIVE_EVENT_NAME = `E2E Spectator Active Event ${uniqueSuffix()}`;
+const RELEASED_EVENT_NAME = `E2E Spectator Released Event ${uniqueSuffix()}`;
 const EVENT_DATE = '2026-06-15';
 const EVENT_LOCATION = 'E2E Test Arena';
 
 const TEAM_A = { number: 101, name: 'Alpha Bots' };
 const TEAM_B = { number: 202, name: 'Beta Builders' };
+/** `documentation_categories.name` is unique across the whole database. */
+const DOC_CATEGORY_NAME = `E2E Doc Cat ${uniqueSuffix()}`;
 
 /* ------------------------------------------------------------------ */
 /*  Shared state seeded in beforeAll                                  */
@@ -24,6 +26,7 @@ let teamBId: number;
 let bracketId: number;
 let awardId: number;
 let individualOnlyAwardId: number;
+let docCategoryId: number;
 
 /* ------------------------------------------------------------------ */
 /*  Data lifecycle                                                    */
@@ -170,9 +173,11 @@ test.describe('Spectator Public Views & Release Gating', () => {
 
     // Documentation categories and scores
     const cat = await db.run(
-      `INSERT INTO documentation_categories (name, weight, max_score) VALUES ('E2E Doc Cat', 1.0, 100) RETURNING id`,
+      `INSERT INTO documentation_categories (name, weight, max_score) VALUES (?, 1.0, 100) RETURNING id`,
+      [DOC_CATEGORY_NAME],
     );
     const catId = Number(cat.lastID);
+    docCategoryId = catId;
 
     await db.run(
       `INSERT INTO event_documentation_categories (event_id, category_id, ordinal) VALUES (?, ?, 1) RETURNING id`,
@@ -262,9 +267,9 @@ test.describe('Spectator Public Views & Release Gating', () => {
       'DELETE FROM event_documentation_categories WHERE event_id IN (?, ?)',
       [activeEventId, releasedEventId],
     );
-    await db.run(
-      "DELETE FROM documentation_categories WHERE name = 'E2E Doc Cat'",
-    );
+    await db.run('DELETE FROM documentation_categories WHERE id = ?', [
+      docCategoryId,
+    ]);
 
     await db.run(
       'DELETE FROM bracket_games WHERE bracket_id IN (SELECT id FROM brackets WHERE event_id IN (?, ?))',

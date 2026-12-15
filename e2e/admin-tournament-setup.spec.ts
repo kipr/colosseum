@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { closeE2eDb, e2eDb } from './helpers/db';
+import { closeE2eDb, e2eDb, uniqueSuffix } from './helpers/db';
 import {
   deleteSession,
   seedAdminSession,
@@ -12,17 +12,17 @@ import {
 
 const ADMIN_EMAIL = 'e2e-admin@kipr.org';
 const ADMIN_NAME = 'E2E Admin';
-const GOOGLE_ID = `e2e-admin-${Date.now()}`;
+const GOOGLE_ID = `e2e-admin-${uniqueSuffix()}`;
 
-const EVENT_NAME = `E2E Admin Setup ${Date.now()}`;
+const EVENT_NAME = `E2E Admin Setup ${uniqueSuffix()}`;
 const TEAM_SINGLE = { number: 500, name: 'Solo Bots' };
 const BULK_TEAMS = [
   { number: 501, name: 'Alpha Droids' },
   { number: 502, name: 'Beta Machines' },
   { number: 503, name: 'Gamma Gears' },
 ];
-const SCORESHEET_NAME = `E2E Seeding Sheet ${Date.now()}`;
-const ACCESS_CODE = `e2e-setup-${Date.now()}`;
+const SCORESHEET_NAME = `E2E Seeding Sheet ${uniqueSuffix()}`;
+const ACCESS_CODE = `e2e-setup-${uniqueSuffix()}`;
 
 /* ------------------------------------------------------------------ */
 /*  Shared state                                                      */

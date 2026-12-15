@@ -453,6 +453,17 @@ touch your dev data. The suite uses the `public` schema of `colosseum_test` and
 truncates it once at the start of each run, which does not disturb the Vitest
 suite's per-worker schemas on the same database.
 
+Spec files run in parallel across Playwright workers (half the CPU cores
+locally, two under `CI`), all sharing that one server pair and schema. The
+tests inside a file still run in order. To keep that safe, each spec seeds its
+own event and other rows, reaches and cleans them up by ID, never truncates or
+deletes without a `WHERE` (`tests/e2eSpecIsolation.test.ts` checks every source
+file under `e2e/`), and suffixes names, access codes, and other values that
+must be unique or that appear on shared listings with `uniqueSuffix()` from
+`e2e/helpers/db.ts`. Before any worker starts, global setup waits (up to 60s)
+until the e2e Vite has transformed the whole client, lazy routes included, so
+the workers' first page loads don't all compile it at once.
+
 Before your first run, you will need to download Playwright's headless browser builds and their required OS libraries.
 This is not handled by `npm install`.
 
@@ -478,6 +489,12 @@ Once the dependencies are installed, run Playwright tests with:
 ```
 # Run E2E tests
 npm run test:e2e
+
+# Run serially, e.g. while debugging a failure
+npm run test:e2e -- --workers=1
+
+# Shake out cross-spec interference: several workers, each spec repeated
+npm run test:e2e -- --workers=4 --repeat-each=3
 ```
 
 ### Linting and Formatting

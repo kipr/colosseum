@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { closeE2eDb, e2eDb } from './helpers/db';
+import { closeE2eDb, e2eDb, uniqueSuffix } from './helpers/db';
 import {
   deleteSessionsForUser,
   seedAdminSession,
@@ -10,9 +10,9 @@ import {
 /*  Constants                                                         */
 /* ------------------------------------------------------------------ */
 
-const EVENT_NAME = 'E2E Team Initials Event';
-const TEMPLATE_NAME = 'E2E Initials Head-to-Head';
-const ACCESS_CODE = 'e2e-team-initials-code';
+const EVENT_NAME = `E2E Team Initials Event ${uniqueSuffix()}`;
+const TEMPLATE_NAME = `E2E Initials Head-to-Head ${uniqueSuffix()}`;
+const ACCESS_CODE = `e2e-team-initials-code-${uniqueSuffix()}`;
 const TEAM_A = { number: 301, name: 'Initial Alphas' };
 const TEAM_B = { number: 302, name: 'Initial Betas' };
 
@@ -87,7 +87,7 @@ test.describe('Team initials E2E', () => {
     admin = await seedAdminSession({
       name: 'E2E Initials Admin',
       email: 'e2e-initials@test.com',
-      googleId: 'google-e2e-initials',
+      googleId: `google-e2e-initials-${uniqueSuffix()}`,
     });
 
     const ev = await db.run(

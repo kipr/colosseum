@@ -76,11 +76,16 @@ export async function deleteSession(sid: string): Promise<void> {
   await e2eDb().run('DELETE FROM "session" WHERE sid = ?', [sid]);
 }
 
-/** `sess` is JSON, so a substring match needs an explicit text cast. */
+/**
+ * Delete every session of one user. Matched exactly on the JSON path: a text
+ * `LIKE '%"user":1%'` would also hit users 10–19, which belong to other specs
+ * running at the same time in parallel workers.
+ */
 export async function deleteSessionsForUser(userId: number): Promise<void> {
-  await e2eDb().run('DELETE FROM "session" WHERE sess::text LIKE ?', [
-    `%"user":${userId}%`,
-  ]);
+  await e2eDb().run(
+    `DELETE FROM "session" WHERE (sess->'passport'->>'user')::int = ?`,
+    [userId],
+  );
 }
 
 export interface AdminSession {

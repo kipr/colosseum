@@ -8,9 +8,14 @@
  *
  * Playwright starts `webServer` before this file, so the e2e Express server has
  * already applied the schema through `initializeDatabase()`.
+ *
+ * It then waits until Vite has transformed the whole client before any worker
+ * starts. Specs run in parallel workers, and their first navigations would
+ * otherwise compile the app on demand all at once.
  */
 import { Client } from 'pg';
 import { resolveTestDatabaseUrl } from '../config/testDatabaseUrl';
+import { E2E_CLIENT_READY_PATH, E2E_CLIENT_URL } from './helpers/ports';
 
 /**
  * The suite truncates every table it finds, so refuse to run anywhere that is
@@ -25,6 +30,53 @@ function assertTestDatabase(connectionString: string): void {
       `Refusing to run the e2e suite against database "${database}": the ` +
         'suite truncates every table, so TEST_DATABASE_URL must point at a ' +
         'test database such as colosseum_test.',
+    );
+  }
+}
+
+/** How long Vite may take to transform the client from a cold cache. */
+const CLIENT_READY_TIMEOUT_MS = 60_000;
+
+/**
+ * Block until Vite has transformed the whole client module graph, entry point
+ * and lazy routes included (see `config/viteE2eReady.ts`), so parallel workers
+ * do not all compile it on first navigation. Fetching `/` first runs the
+ * index.html transform the readiness walk does not cover.
+ */
+async function waitForClientReady(): Promise<void> {
+  const signal = AbortSignal.timeout(CLIENT_READY_TIMEOUT_MS);
+  try {
+    const page = await fetch(`${E2E_CLIENT_URL}/`, { signal });
+    await page.arrayBuffer();
+    if (!page.ok) {
+      throw new Error(`GET / returned ${page.status}`);
+    }
+
+    const ready = await fetch(`${E2E_CLIENT_URL}${E2E_CLIENT_READY_PATH}`, {
+      signal,
+    });
+    const body = await ready.text();
+    if (!ready.ok) {
+      throw new Error(
+        `${E2E_CLIENT_READY_PATH} returned ${ready.status}: ${body}`,
+      );
+    }
+    if (!ready.headers.get('content-type')?.includes('application/json')) {
+      // Without the plugin, Vite's SPA fallback answers with index.html.
+      throw new Error(
+        `${E2E_CLIENT_READY_PATH} is not served; start Vite with ` +
+          'COLOSSEUM_E2E_READY=1 (see playwright.config.ts).',
+      );
+    }
+    const { modules } = JSON.parse(body) as { modules: number };
+    console.log(`Vite transformed ${modules} client modules.`);
+  } catch (error) {
+    const reason =
+      signal.aborted && error instanceof Error && error.name === 'TimeoutError'
+        ? `it was not ready within ${CLIENT_READY_TIMEOUT_MS / 1000}s`
+        : describeError(error);
+    throw new Error(
+      `The e2e Vite server could not prepare the client: ${reason}`,
     );
   }
 }
@@ -60,6 +112,8 @@ async function globalSetup(): Promise<void> {
   } finally {
     await client.end();
   }
+
+  await waitForClientReady();
 }
 
 /** pg reports a refused connection as an AggregateError with no message. */

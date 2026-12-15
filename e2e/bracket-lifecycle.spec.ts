@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { closeE2eDb, e2eDb } from './helpers/db';
+import { closeE2eDb, e2eDb, uniqueSuffix } from './helpers/db';
 import {
   deleteSessionsForUser,
   seedAdminSession,
@@ -10,10 +10,10 @@ import {
 /*  Constants                                                         */
 /* ------------------------------------------------------------------ */
 
-const EVENT_NAME = 'E2E Bracket Lifecycle Event';
+const EVENT_NAME = `E2E Bracket Lifecycle Event ${uniqueSuffix()}`;
 const BRACKET_NAME = 'E2E Main Bracket';
-const H2H_TEMPLATE_NAME = 'E2E Bracket Head-to-Head';
-const ACCESS_CODE = 'e2e-bracket-lifecycle-code';
+const H2H_TEMPLATE_NAME = `E2E Bracket Head-to-Head ${uniqueSuffix()}`;
+const ACCESS_CODE = `e2e-bracket-lifecycle-code-${uniqueSuffix()}`;
 
 const TEAMS = [
   { number: 201, name: 'Alpha Bots' },
@@ -108,7 +108,7 @@ test.describe('Bracket Lifecycle E2E', () => {
     admin = await seedAdminSession({
       name: 'E2E Bracket Admin',
       email: 'e2e-bracket@test.com',
-      googleId: 'google-e2e-bracket',
+      googleId: `google-e2e-bracket-${uniqueSuffix()}`,
     });
 
     // 2. Event (manual score acceptance so bracket scores stay pending)

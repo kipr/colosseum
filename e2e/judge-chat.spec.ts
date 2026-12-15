@@ -1,14 +1,14 @@
 import { test, expect, type Page } from '@playwright/test';
-import { closeE2eDb, e2eDb } from './helpers/db';
+import { closeE2eDb, e2eDb, uniqueSuffix } from './helpers/db';
 import {
   deleteSession,
   seedAdminSession,
   setSessionCookie,
 } from './helpers/session';
 
-const ACCESS_CODE = 'e2e-judge-chat-code';
-const EVENT_NAME = 'E2E Judge Chat Event';
-const TEMPLATE_NAME = 'E2E Judge Chat Sheet';
+const ACCESS_CODE = `e2e-judge-chat-code-${uniqueSuffix()}`;
+const EVENT_NAME = `E2E Judge Chat Event ${uniqueSuffix()}`;
+const TEMPLATE_NAME = `E2E Judge Chat Sheet ${uniqueSuffix()}`;
 const TEAM_NAME = 'E2E Chat Bots';
 const TEAM_NUMBER = 77;
 const JUDGE_NAME = 'E2E Judge Alice';
